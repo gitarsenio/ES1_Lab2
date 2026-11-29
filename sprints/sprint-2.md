@@ -48,3 +48,27 @@ Consolidar o código unificado na `main`, modelar e criar a base de dados Postgr
   - **O que fiz:** Partilhei os ficheiros da interface de login para a unificação do código.
   - **O que vou fazer:** Preparar a ligação do ecrã de login e dos perfis de utilizador à API do sistema unificado e rever o PR da estrutura.
   - **Impedimentos:** Nenhum.
+  - 
+### 29/11/2026 (Semana 3 — Dia 2)
+
+- **Elidio Arsénio:**
+  - **O que fiz:** Coordenei o alinhamento da equipa como Scrum Master, analisei as inconsistências entre os modelos conceptual e lógico e defini a abordagem de modelação incremental da base de dados (iniciando na Sprint 2 com Autenticação e Perfis — entidades `PERFIL` e `UTILIZADOR` em notação de Chen) para desbloquear a entrega sem comprometer o prazo da sprint.
+  - **O que vou fazer:** Validar os diagramas conceptual e lógico actualizados, implementar o desenho físico (`database/schema.sql`, `database/seed.sql` com os 3 perfis e dados fictícios e `database/README.md`) e ligar o backend ao PostgreSQL.
+  - **Impedimentos:** Inconsistências iniciais entre os modelos conceptual e lógico e erro de formato ao importar o diagrama no Draw.io (ultrapassados com a definição do escopo incremental e da estrutura em notação de Chen).
+
+- **Azael Emídio:**
+  - **O que fiz:** Trabalhei no desenho conceptual da base de dados, mas não o concluí hoje devido a inconsistências encontradas na definição de entidades e relacionamentos face aos requisitos.
+  - **O que vou fazer:** Finalizar o diagrama conceptual em notação de Chen no Draw.io (`docs/modelo-conceptual.drawio` e `docs/modelo-conceptual.png`) alinhado ao escopo incremental (`PERFIL` e `UTILIZADOR`) e apoiar a integração do backend.
+  - **Impedimentos:** Inconsistências nas entidades e cardinalidades iniciais e ajustes no ficheiro `.drawio`.
+
+- **Feidao Décimo:**
+  - **O que fiz:** Iniciei o desenho lógico da base de dados, mas não o fechei hoje devido a divergências no mapeamento das tabelas e chaves estrangeiras em relação ao modelo conceptual.
+  - **O que vou fazer:** Alinhar e concluir o desenho lógico (`docs/modelo-logico.png`) com base no modelo conceptual fechado, ajustar a *issue* de modelação no quadro `caderneta` e participar nas revisões de código.
+  - **Impedimentos:** Aguardar o alinhamento final do desenho conceptual para concluir o mapeamento lógico sem divergências.
+
+- **Margareth De Carvalho:**
+  - **O que fiz:** Sem avanço registado nas tarefas técnicas hoje.
+  - **O que vou fazer:** Retomar a ligação do ecrã de autenticação e dos 3 perfis de acesso à API assim que a base de dados estiver ligada ao backend e validar a interface em computador e telemóvel.
+  - **Impedimentos:** Indisponibilidade no dia de hoje.
+
+- **Decisão técnica do dia:** A equipa acordou aplicar uma estratégia de **modelação incremental da base de dados**, fechando na Sprint 2 as entidades do módulo de autenticação e perfis (`PERFIL` e `UTILIZADOR`) nas três fases (conceptual, lógico e físico) com ligação real ao sistema, e expandindo o esquema para turmas, alunos, ocorrências e medidas nas sprints seguintes.
