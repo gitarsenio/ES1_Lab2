@@ -72,3 +72,32 @@ Consolidar o código unificado na `main`, modelar e criar a base de dados Postgr
   - **Impedimentos:** Indisponibilidade no dia de hoje.
 
 - **Decisão técnica do dia:** A equipa acordou aplicar uma estratégia de **modelação incremental da base de dados**, fechando na Sprint 2 as entidades do módulo de autenticação e perfis (`PERFIL` e `UTILIZADOR`) nas três fases (conceptual, lógico e físico) com ligação real ao sistema, e expandindo o esquema para turmas, alunos, ocorrências e medidas nas sprints seguintes.
+
+
+
+### 30/11/2026 (Semana 4 — Dia 3)
+
+- **Elidio Arsénio:**
+  - **O que fiz:** Concluí o desenho físico da base de dados (`database/schema.sql`, `database/seed.sql` com dados fictícios e `database/README.md`), validei a execução dos scripts no PostgreSQL (`psql`) e preparei a integração da autenticação real e dos perfis no backend e frontend do projecto unificado (`#16` e `#15`).
+  - **O que vou fazer:** Integrar os ficheiros finais da base de dados e da autenticação na `main` via Pull Request, executar os testes finais de ponta a ponta (computador e telemóvel) e conduzir a Revisão, Retrospectiva e Medidas de Fluxo no fecho da Sprint 2 (01/12).
+  - **Impedimentos:** Configuração inicial da autenticação *peer* do PostgreSQL no Linux (resolvida) e alinhamento final antes do *merge* do projecto completo.
+
+- **Azael Emídio:**
+  - **O que fiz:** Concluí o desenho conceptual da base de dados no Draw.io (`modelo conceptual / diagrama ER`) alinhado aos requisitos do sistema (`#16`).
+  - **O que vou fazer:** Rever o Pull Request de integração final da base de dados e da autenticação (`#15`) e apoiar os testes locais antes da demonstração.
+  - **Impedimentos:** Nenhum.
+
+- **Feidao Décimo:**
+  - **O que fiz:** Concluí o desenho lógico da base de dados no Draw.io (tabelas, chaves primárias e estrangeiras) em conformidade com o modelo conceptual (`#16`).
+  - **O que vou fazer:** Validar os critérios de aceitação das *issues* `#16` e `#15`, participar nas revisões de código e preparar a demonstração da Sprint 2.
+  - **Impedimentos:** Nenhum.
+
+- **Margareth De Carvalho:**
+  - **O que fiz:** Avancei na preparação e adaptação da interface de login e do controlo de acesso para os três perfis fictícios (Administrador, Coordenador de Turno e Direcção Escolar) (`#15`).
+  - **O que vou fazer:** Validar a integração final do ecrã de autenticação com a API e testar a responsividade da aplicação no computador e no telemóvel para o fecho da Sprint 2.
+  - **Impedimentos:** Aguardar o *merge* final dos scripts SQL e dos endpoints de autenticação na `main` para concluir os testes integrados.
+
+- **Ponto de situação do dia:** A modelação da base de dados nas três fases (conceptual, lógica e física) foi concluída (`#16`). A integração final do código do projecto actualizado (BD + autenticação por perfis — `#15`) será consolidada por Pull Request no fecho da Sprint 2 (01/12).
+
+
+
