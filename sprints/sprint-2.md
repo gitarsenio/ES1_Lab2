@@ -32,7 +32,7 @@ Consolidar o código unificado na `main`, modelar e criar a base de dados Postgr
 - **Elidio Arsénio:**
   - **O que fiz:** Unifiquei localmente a base de código do projecto, preparei a actualização do `README.md` e abri o planeamento da Sprint 2.
   - **O que vou fazer:** Concluir o Pull Request da `#3` e iniciar o desenho físico da base de dados (`database/schema.sql` e `database/seed.sql`) assim que os modelos conceptual e lógico forem validados.
-  - **Impedimentos:**Aguardar o rascunho do desenho conceptual e do desenho lógico, para poder fechar o desenho físico.
+  - **Impedimentos:** Aguardar o rascunho do desenho conceptual e do desenho lógico para poder fechar o desenho físico.
 
 - **Azael Emídio:**
   - **O que fiz:** Alinhei a arquitectura unificada do repositório com a equipa e revi os requisitos levantados na Sprint 1.
@@ -48,7 +48,7 @@ Consolidar o código unificado na `main`, modelar e criar a base de dados Postgr
   - **O que fiz:** Partilhei os ficheiros da interface de login para a unificação do código.
   - **O que vou fazer:** Preparar a ligação do ecrã de login e dos perfis de utilizador à API do sistema unificado e rever o PR da estrutura.
   - **Impedimentos:** Nenhum.
-  - 
+
 ### 29/11/2026 (Semana 3 — Dia 2)
 
 - **Elidio Arsénio:**
@@ -73,8 +73,6 @@ Consolidar o código unificado na `main`, modelar e criar a base de dados Postgr
 
 - **Decisão técnica do dia:** A equipa acordou aplicar uma estratégia de **modelação incremental da base de dados**, fechando na Sprint 2 as entidades do módulo de autenticação e perfis (`PERFIL` e `UTILIZADOR`) nas três fases (conceptual, lógico e físico) com ligação real ao sistema, e expandindo o esquema para turmas, alunos, ocorrências e medidas nas sprints seguintes.
 
-
-
 ### 30/11/2026 (Semana 4 — Dia 3)
 
 - **Elidio Arsénio:**
@@ -83,7 +81,7 @@ Consolidar o código unificado na `main`, modelar e criar a base de dados Postgr
   - **Impedimentos:** Configuração inicial da autenticação *peer* do PostgreSQL no Linux (resolvida) e alinhamento final antes do *merge* do projecto completo.
 
 - **Azael Emídio:**
-  - **O que fiz:** Concluí o desenho conceptual da base de dados no Draw.io (`modelo conceptual / diagrama ER`) alinhado aos requisitos do sistema (`#16`).
+  - **O que fiz:** Concluí o desenho conceptual da base de dados no Draw.io (modelo conceptual / diagrama ER) alinhado aos requisitos do sistema (`#16`).
   - **O que vou fazer:** Rever o Pull Request de integração final da base de dados e da autenticação (`#15`) e apoiar os testes locais antes da demonstração.
   - **Impedimentos:** Nenhum.
 
@@ -99,5 +97,77 @@ Consolidar o código unificado na `main`, modelar e criar a base de dados Postgr
 
 - **Ponto de situação do dia:** A modelação da base de dados nas três fases (conceptual, lógica e física) foi concluída (`#16`). A integração final do código do projecto actualizado (BD + autenticação por perfis — `#15`) será consolidada por Pull Request no fecho da Sprint 2 (01/12).
 
+### 01/12/2026 (Semana 4 — Fecho da Sprint 2)
 
+- **Elidio Arsénio:**
+  - **O que fiz:** Integrei a versão final da base de dados PostgreSQL e do módulo **RF01 (Autenticação e Perfis)** na `main` via Pull Request (`#15`), actualizei o `README.md`, `docs/requisitos.md`, `processo.md` e `sprints/sprint-2.md` e preparei a etiqueta `sprint-2`.
+  - **O que vou fazer:** Concluir o fecho no quadro Kanban (`caderneta`), publicar a etiqueta `sprint-2` e abrir o planeamento da Sprint 3 amanhã (02/12).
+  - **Impedimentos:** Conflito inicial de histórico Git local na sincronização com a `main` (resolvido criando ramo limpo a partir de `origin/main`).
 
+- **Azael Emídio:**
+  - **O que fiz:** Executei testes locais completos sobre a integração PostgreSQL + API + frontend e efectuei revisão de Pull Request na Sprint 2.
+  - **O que vou fazer:** Iniciar a expansão do modelo de dados e a implementação do módulo de gestão de turmas e alunos (`RF03` e `RF04`) na Sprint 3.
+  - **Impedimentos:** Nenhum.
+
+- **Feidao Décimo:**
+  - **O que fiz:** Testei e validei os critérios de aceitação do **RF01** e dos **Requisitos Não Funcionais (RNF01–RNF11)** em computador e telemóvel, participei na revisão de PR e validei o incremento na Revisão da Sprint.
+  - **O que vou fazer:** Priorizar e preparar as *issues* da Sprint 3 no quadro `caderneta`.
+  - **Impedimentos:** Nenhum.
+
+- **Margareth De Carvalho:**
+  - **O que fiz:** Validei a integração final do ecrã de login e da área inicial autenticada com os três perfis fictícios (usabilidade, acessibilidade e responsividade em desktop e mobile) e revi Pull Request de colega.
+  - **O que vou fazer:** Desenvolver as interfaces de gestão de turmas e alunos na Sprint 3.
+  - **Impedimentos:** Nenhum.
+
+---
+
+## Revisão da Sprint 2 (01/12/2026)
+
+* **O que foi demonstrado:**
+  * Estrutura unificada do projecto consolidada na `main` com `README.md` actualizado (`#3`).
+  * Modelação incremental da base de dados PostgreSQL concluída nas três fases — conceptual, lógica e física (`database/schema.sql`, `database/seed.sql` e `database/README.md`) (`#16`).
+  * Módulo **RF01 — Autenticação e Perfis** integrado e testado ponta-a-ponta com PostgreSQL (`#15`): login com validação no servidor e hash de palavras-passe, redireccionamento sem sessão, encerramento de sessão e área inicial autenticada para os três perfis fictícios (`Administrador`, `Coordenador de Turno` e `Direcção Escolar`).
+  * **Requisitos Não Funcionais (RNF01–RNF11)** verificados: rótulos claros e mensagens de erro construtivas (RNF01–RNF03), contraste e navegação por teclado (RNF04–RNF06), responsividade em computador e telemóvel (RNF07), execução local documentada (RNF08), segurança com hash e RBAC (RNF09–RNF10) e uso exclusivo de dados fictícios em conformidade com a Lei n.º 22/11 (RNF11).
+  * **Âmbito entregue:** De acordo com a decisão técnica de 29/11/2026, esta entrega fecha integralmente o RF01 e os RNFs aplicáveis; os módulos operacionais de gestão escolar (turmas, alunos, ocorrências, medidas e histórico) serão desenvolvidos incrementalmente nas Sprints 3 a 5.
+* **Demonstração ao coordenador de turno:** Enviada demonstração curta (capturas de ecrã / vídeo curto) no grupo de WhatsApp a apresentar o login e a área autenticada pelos perfis em computador e telemóvel.
+* **Retorno recebido:** Sem retorno do coordenador de turno até ao fecho da sprint; o *Product Owner* (Feidao Décimo) validou o incremento em representação do coordenador de turno, aprovando o RF01 e os RNFs testados e priorizando a gestão de turmas, alunos e arranque das ocorrências para a Sprint 3.
+
+---
+
+## Retrospectiva da Sprint 2 (01/12/2026)
+
+* **O que correu bem:**
+  * A adopção da modelação incremental da base de dados (29/11) desbloqueou a equipa e garantiu um incremento 100% funcional e testado no PostgreSQL dentro do prazo da sprint.
+  * Todos os membros contribuíram nas três frentes (modelação, integração/interface, testes e documentação) usando ramos e Pull Requests.
+* **O que correu menos bem:**
+  * Divergências iniciais entre os modelos conceptual e lógico atrasaram a passagem para o desenho físico e a integração final.
+  * O uso de uma cópia extraída por ZIP fora do clone Git gerou conflito de histórico no último dia, reforçando a necessidade de trabalhar sempre a partir de `git clone`.
+* **Acções de melhoria para a Sprint 3:**
+  1. Trabalhar exclusivamente em repositórios clonados via `git clone` e actualizar sempre com `git pull origin main` antes de criar novos ramos.
+  2. Acordar em conjunto o contrato de tabelas e endpoints da API no 1.º dia da Sprint 3 antes de dividir o desenvolvimento.
+  3. Abrir os Pull Requests das funcionalidades até ao 2.º dia da sprint para evitar acumulação de revisões e testes no fecho.
+* **Actualização de «Desafio a vigiar»:** Secção actualizada no ficheiro `processo.md` com o balanço da Sprint 2.
+
+---
+
+## Contribuições e Revisões da Equipa (Sprint 2)
+
+| Membro | Contribuição Principal | Revisão Efectuada a Colega |
+| :--- | :--- | :--- |
+| **Elidio Arsénio** | Unificação na `main` (`#3`), desenho físico SQL (`#16`), integração do backend/RF01 (`#15`) e registos da Sprint 2 | Revisão de PR de colega na Sprint 2 |
+| **Feidao Décimo** | Desenho lógico da BD (`#16`), testes de aceitação do RF01/RNFs e Revisão da Sprint | Revisão de PR de colega na Sprint 2 |
+| **Azael Emídio** | Desenho conceptual da BD (`#16`) e testes locais integrados com PostgreSQL | Revisão de PR de colega na Sprint 2 |
+| **Margareth De Carvalho** | Interface de login e área autenticada por perfil (`#15`) e testes de usabilidade, acessibilidade e responsividade | Revisão de PR de colega na Sprint 2 |
+
+---
+
+## Medidas de Fluxo — Sprint 2 (Actividade 13)
+
+| Medida de Fluxo | Valor na Sprint 2 | Observação |
+| :--- | :--- | :--- |
+| **Trabalho em curso máximo (WIP)** | 3 itens em `In progress` | Limite WIP = 3 respeitado no quadro `caderneta`. |
+| **Débito (*Throughput*)** | 3 *issues* concluídas | `#3`, `#16` e `#15` concluídas dentro da Sprint 2. |
+| **Idade do item mais antigo em curso** | 0 dias | Nenhum item da Sprint 2 ficou pendente em `In progress` no fecho (01/12/2026). |
+| **Tempo de ciclo (*Cycle Time*)** | `#3`: 2 dias · `#16`: 3 dias · `#15`: 2 dias | Média aproximada de 2,3 dias reais entre início em `In progress` e `Done`. |
+
+**Interpretação:** A equipa manteve o limite WIP = 3 e fechou as 3 *issues* planeadas da Sprint 2 (`#3`, `#16` e `#15`), entregando o módulo RF01 e os respectivos RNFs integrados no PostgreSQL. O tempo de ciclo mais longo da `#16` (3 dias) reflecte o desalinhamento inicial entre os modelos conceptual e lógico, resolvido com a decisão de modelação incremental. Na Sprint 3, definir previamente o esquema SQL e os endpoints no arranque da sprint permitirá reduzir o tempo de ciclo e aumentar o débito.
