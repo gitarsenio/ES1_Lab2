@@ -1,5 +1,6 @@
 {
   "name": "caderneta-digital-backend",
+<<<<<<< HEAD
   "version": "0.1.0",
   "private": true,
   "description": "Backend inicial da Caderneta Digital do Coordenador de Turno",
@@ -7,6 +8,13 @@
   "engines": {
     "node": ">=22.0.0"
   },
+=======
+  "version": "1.0.0",
+  "private": true,
+  "description": "API de autenticação e perfis — RF01 da Caderneta Digital",
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+>>>>>>> 5224278 (feat(sprint-2): concluir RF01, testes e documentação da sprint 2)
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
@@ -14,12 +22,28 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+<<<<<<< HEAD
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "pg": "^8.16.3"
   },
   "devDependencies": {
     "@types/express": "^5.0.5",
+=======
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.9",
+    "@types/express": "^5.0.5",
+    "@types/jsonwebtoken": "^9.0.10",
+>>>>>>> 5224278 (feat(sprint-2): concluir RF01, testes e documentação da sprint 2)
     "@types/node": "^22.19.1",
     "@types/pg": "^8.15.5",
     "tsx": "^4.20.6",
