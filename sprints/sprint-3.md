@@ -1,0 +1,40 @@
+# Sprint 3 (02/12/2026 a 05/12/2026 — Semanas 5 e 6 Simuladas)
+
+## Planeamento da Sprint 3
+
+* **Objectivo da Sprint:** Concluir os módulos restantes do Produto Mínimo Obrigatório (`RF03` a `RF10`) na arquitectura React (SPA) + Express + PostgreSQL, garantindo persistência relacional, controlo de acesso por perfil (`ADMIN`, `COORDENADOR`, `DIRECCAO`) e interface responsiva e acessível (WCAG 2.2).
+* **Limite de Trabalho em Curso (Kanban):** Máximo de **3 cartões** em `In progress` simultaneamente no quadro `caderneta`.
+* **Issues Seleccionadas (Produto Mínimo):**
+  * Base de Dados (`schema.sql` / `seed.sql`) e Modelos Conceptual/Lógico (`RF03`–`RF10`) — **Azael Emídio** & **Feidao Décimo**
+  * Unificação da Interface React (SPA), Navegação por Perfil e Acessibilidade WCAG 2.2 — **Margareth De Carvalho**
+  * `[RF03]` Gestão de Estrutura Escolar e Turmas — **Azael Emídio**
+  * `[RF04]` Gestão de Alunos por Turma e Contactos Telefónicos — **Elidio Arsénio**
+  * `[RF05–RF07]` Registo de Ocorrências com Múltiplos Alunos e Testemunhas — **Margareth De Carvalho**
+  * `[RF08–RF09]` Aplicação e Acompanhamento do Estado de Medidas — **Feidao Décimo**
+  * `[RF10]` Consulta do Histórico Cronológico Individual do Aluno — **Elidio Arsénio**
+
+---
+
+## Reuniões Diárias
+
+### 02/12/2026 (Semana 5 — Dia 1)
+
+* **Elidio Arsénio (Scrum Master / Developer):**
+  * **O que fiz:** Coordenei o arranque da Sprint 3 e a organização modular do repositório, actualizei o quadro `caderneta` (iteração `Sprint 3`, mantendo `WIP = 3`), consolidei a entrada única React (`frontend/index.html`) removendo os ficheiros estáticos legados, actualizei o `README.md` e concluí o módulo **[RF04] Gestão de Alunos** (API REST em `backend/` e ecrã responsivo `AlunosPage.tsx`), já avaliado por colega, integrado na `main` e movido para **`Done`** no quadro Kanban.
+  * **O que vou fazer:** Apoiar a revisão dos Pull Requests em aberto (navegação da Margareth e modelos/base de dados do Azael) e iniciar o desenvolvimento do **[RF10] Histórico Individual do Aluno** assim que as tabelas de ocorrências e medidas forem integradas na `main`.
+  * **Impedimentos:** Sem impedimentos no `RF04` (concluído); o `RF10` aguarda apenas a entrada das novas tabelas de ocorrências e medidas na `main`.
+
+* **Margareth De Carvalho (Developer):**
+  * **O que fiz:** Desenvolvi e submeti via Pull Request a estrutura da **navegação partilhada em React** adaptada aos três perfis de utilizador (`ADMIN`, `COORDENADOR`, `DIRECCAO`), aplicando os critérios de usabilidade e acessibilidade (WCAG 2.2).
+  * **O que vou fazer:** Concluir a revisão e integração do Pull Request da navegação na `main` e iniciar a implementação do módulo **[RF05–RF07] Registo de Ocorrências com Múltiplos Alunos e Testemunhas** logo após a actualização da base de dados.
+  * **Impedimentos:** Aguardar a revisão do Pull Request da navegação e a integração das tabelas de ocorrências na `main` para avançar com o `RF05–RF07`.
+
+* **Azael Emídio (Developer):**
+  * **O que fiz:** Trabalhei na elaboração e actualização do **modelo conceptual** da base de dados (`docs/cadernata_digital(modeloConceitual)`) e na preparação do **modelo físico** (`database/schema.sql` e `database/seed.sql`) para incorporar as entidades de ocorrências, alunos envolvidos, testemunhas e medidas (`ocorrencia`, `ocorrencia_aluno`, `ocorrencia_testemunha` e `medida`).
+  * **O que vou fazer:** Finalizar o diagrama conceptual e os scripts SQL (`schema.sql` e `seed.sql`), submetê-los via Pull Request para revisão e iniciar o desenvolvimento do **[RF03] Gestão de Estrutura Escolar e Turmas**.
+  * **Impedimentos:** Em execução (a concluir o modelo conceptual e os scripts SQL).
+
+* **Feidao Décimo (Product Owner / Developer):**
+  * **O que fiz:** Trabalhei na elaboração do **modelo lógico relacional** (`docs/Caderneta_digita(modeloLogico)`) alinhado com as tabelas de ocorrências, testemunhas e medidas e validei os critérios de aceitação das *issues* da sprint no quadro `caderneta`.
+  * **O que vou fazer:** Concluir o diagrama lógico actualizado após o fecho do modelo conceptual, rever o Pull Request de navegação da Margareth e iniciar a implementação do **[RF08–RF09] Aplicação e Acompanhamento de Medidas**.
+  * **Impedimentos:** Aguardar a conclusão do modelo conceptual para fechar o mapeamento lógico sem divergências de chaves estrangeiras ou atributos.
