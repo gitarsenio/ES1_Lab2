@@ -2,24 +2,6 @@ import { app } from './app.js';
 import { env } from './config/env.js';
 import { databasePool } from './config/database.js';
 
-<<<<<<< HEAD
-const server = app.listen(env.port, () => {
-  console.log(`Caderneta Digital disponível em http://localhost:${env.port}`);
-  console.log(`Verificação da API: http://localhost:${env.port}/api/health`);
-});
-
-async function shutdown(): Promise<void> {
-  console.log('\nA encerrar o servidor...');
-
-  server.close(async () => {
-    await databasePool.end();
-    process.exit(0);
-  });
-}
-
-process.on('SIGINT', () => void shutdown());
-process.on('SIGTERM', () => void shutdown());
-=======
 async function start(): Promise<void> {
   try {
     await databasePool.query('SELECT 1');
@@ -35,8 +17,8 @@ async function start(): Promise<void> {
   }
 
   const server = app.listen(env.port, () => {
-    console.log(`Caderneta Digital — RF01 disponível em http://localhost:${env.port}`);
-    console.log(`Verificação da API: http://localhost:${env.port}/api/health`);
+    console.log(`Caderneta Digital disponível em http://localhost:${env.port}`);
+    console.log(`API: http://localhost:${env.port}/api/health`);
     console.log('Ligação PostgreSQL: estabelecida.');
   });
 
@@ -45,9 +27,7 @@ async function start(): Promise<void> {
     if (shuttingDown) return;
     shuttingDown = true;
     console.log('\nA encerrar o servidor...');
-    server.close(() => {
-      void databasePool.end().finally(() => { process.exitCode = 0; });
-    });
+    server.close(() => { void databasePool.end().finally(() => { process.exitCode = 0; }); });
   };
   process.on('SIGINT', shutdown);
   process.on('SIGTERM', shutdown);
@@ -58,4 +38,3 @@ start().catch(async (error: unknown) => {
   await databasePool.end();
   process.exitCode = 1;
 });
->>>>>>> 5224278 (feat(sprint-2): concluir RF01, testes e documentação da sprint 2)

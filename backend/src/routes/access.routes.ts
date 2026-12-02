@@ -11,13 +11,7 @@ const areas: Array<{ path: string; role: UserRole; label: string }> = [
 
 for (const area of areas) {
   router.get(area.path, requireAuth, requireRole(area.role), (request, response) => {
-    response.json({
-      allowed: true,
-      area: area.label,
-      role: request.authUser?.role,
-      message: 'Perfil validado pelo servidor. Esta entrega implementa apenas o RF01.',
-    });
+    response.json({ allowed: true, area: area.label, role: request.authUser?.role });
   });
 }
-
 export default router;
