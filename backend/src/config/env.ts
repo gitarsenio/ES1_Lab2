@@ -1,19 +1,6 @@
 import 'dotenv/config';
 
 function readPort(value: string | undefined, fallback: number, variableName: string): number {
-<<<<<<< HEAD
-  const port = Number(value ?? fallback);
-
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error(`A variável ${variableName} deve conter uma porta válida.`);
-  }
-
-  return port;
-}
-
-export const env = {
-  port: readPort(process.env.PORT, 3000, 'PORT'),
-=======
   const parsed = Number(value ?? fallback);
   if (!Number.isInteger(parsed) || parsed < 1 || parsed > 65535) {
     throw new Error(`A variável ${variableName} deve conter uma porta entre 1 e 65535.`);
@@ -32,7 +19,6 @@ export const env = {
   port: readPort(process.env.PORT, 3000, 'PORT'),
   jwtSecret,
   jwtExpiresIn: '1h' as const,
->>>>>>> 5224278 (feat(sprint-2): concluir RF01, testes e documentação da sprint 2)
   database: {
     host: process.env.DB_HOST ?? 'localhost',
     port: readPort(process.env.DB_PORT, 5432, 'DB_PORT'),

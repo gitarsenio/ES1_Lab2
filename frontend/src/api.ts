@@ -10,9 +10,37 @@ export interface AuthUser {
   homePath: string;
 }
 
-interface ApiErrorBody {
-  message?: string;
+export interface SchoolClass {
+  id_turma: number;
+  designacao: string;
+  ano_lectivo: string;
+  turno: string;
 }
+
+export interface Student {
+  id_aluno: number;
+  nome: string;
+  sexo: 'M' | 'F';
+  data_nascimento: string;
+  endereco: string | null;
+  estado: 'ACTIVO' | 'INACTIVO' | 'TRANSFERIDO';
+  id_turma: number;
+  turma: string;
+  turno: string;
+  telefones: string[];
+}
+
+export interface StudentPayload {
+  nome: string;
+  sexo: 'M' | 'F';
+  dataNascimento: string;
+  endereco: string;
+  estado: Student['estado'];
+  turmaId: number;
+  telefones: string[];
+}
+
+interface ApiErrorBody { message?: string; }
 
 export class ApiError extends Error {
   constructor(message: string, public readonly status: number) {
@@ -35,11 +63,8 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   } catch {
     throw new ApiError('Não foi possível contactar o servidor. Confirme se a API está em execução.', 0);
   }
-
   const body = await response.json().catch(() => ({})) as ApiErrorBody & T;
-  if (!response.ok) {
-    throw new ApiError(body.message ?? 'O pedido não foi concluído. Tente novamente.', response.status);
-  }
+  if (!response.ok) throw new ApiError(body.message ?? 'O pedido não foi concluído. Tente novamente.', response.status);
   return body as T;
 }
 
@@ -55,6 +80,25 @@ export const authApi = {
       COORDENADOR: '/access/coordinator',
       DIRECCAO: '/access/direction',
     };
-    return apiRequest<{ allowed: boolean; area: string; message: string }>(paths[role]);
+    return apiRequest<{ allowed: boolean; area: string }>(paths[role]);
   },
+};
+
+export const alunosApi = {
+  list: (filters: { search?: string; turmaId?: string; estado?: string }) => {
+    const params = new URLSearchParams();
+    if (filters.search) params.set('search', filters.search);
+    if (filters.turmaId) params.set('turmaId', filters.turmaId);
+    if (filters.estado && filters.estado !== 'TODOS') params.set('estado', filters.estado);
+    const query = params.toString();
+    return apiRequest<{ alunos: Student[] }>(`/alunos${query ? `?${query}` : ''}`);
+  },
+  classes: () => apiRequest<{ turmas: SchoolClass[] }>('/turmas'),
+  create: (payload: StudentPayload) => apiRequest<{ message: string; aluno: Student }>('/alunos', {
+    method: 'POST', body: JSON.stringify(payload),
+  }),
+  update: (id: number, payload: StudentPayload) => apiRequest<{ message: string; aluno: Student }>(`/alunos/${id}`, {
+    method: 'PUT', body: JSON.stringify(payload),
+  }),
+  remove: (id: number) => apiRequest<{ message: string }>(`/alunos/${id}`, { method: 'DELETE' }),
 };

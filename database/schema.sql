@@ -159,6 +159,110 @@ CREATE TABLE telefone_aluno (
     CONSTRAINT uq_telefone_aluno_numero UNIQUE (id_aluno, numero_telefone)
 );
 
+
+-- ----------------------------------------------------------------------------
+-- 9. Tabela: ocorrencia (RF05)
+-- Regista os dados gerais de uma ocorrência escolar.
+-- ----------------------------------------------------------------------------
+CREATE TABLE ocorrencia (
+    id_ocorrencia       INTEGER GENERATED ALWAYS AS IDENTITY,
+    id_utilizador       INTEGER NOT NULL,
+    data_ocorrencia     DATE NOT NULL,
+    hora_ocorrencia     TIME NOT NULL,
+    local               VARCHAR(150) NOT NULL,
+    tipo                VARCHAR(80) NOT NULL,
+    gravidade           VARCHAR(20) NOT NULL,
+    descricao           TEXT NOT NULL,
+    data_registo        TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_ocorrencia PRIMARY KEY (id_ocorrencia),
+    CONSTRAINT fk_ocorrencia_utilizador
+        FOREIGN KEY (id_utilizador)
+        REFERENCES utilizador (id_utilizador)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    CONSTRAINT ck_ocorrencia_data CHECK (data_ocorrencia <= CURRENT_DATE),
+    CONSTRAINT ck_ocorrencia_gravidade
+        CHECK (gravidade IN ('BAIXA', 'MEDIA', 'ALTA', 'MUITO_ALTA'))
+);
+
+-- ----------------------------------------------------------------------------
+-- 10. Tabela: ocorrencia_aluno (RF06)
+-- Relação N:N: uma ocorrência pode envolver vários alunos e um aluno
+-- pode estar associado a várias ocorrências.
+-- ----------------------------------------------------------------------------
+CREATE TABLE ocorrencia_aluno (
+    id_ocorrencia_aluno INTEGER GENERATED ALWAYS AS IDENTITY,
+    id_ocorrencia       INTEGER NOT NULL,
+    id_aluno            INTEGER NOT NULL,
+    participacao        VARCHAR(80),
+    observacao          TEXT,
+
+    CONSTRAINT pk_ocorrencia_aluno PRIMARY KEY (id_ocorrencia_aluno),
+    CONSTRAINT fk_ocorrencia_aluno_ocorrencia
+        FOREIGN KEY (id_ocorrencia)
+        REFERENCES ocorrencia (id_ocorrencia)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT fk_ocorrencia_aluno_aluno
+        FOREIGN KEY (id_aluno)
+        REFERENCES aluno (id_aluno)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    CONSTRAINT uq_ocorrencia_aluno UNIQUE (id_ocorrencia, id_aluno)
+);
+
+-- ----------------------------------------------------------------------------
+-- 11. Tabela: ocorrencia_testemunha (RF07)
+-- Regista testemunhas/intervenientes sem exigir conta na aplicação.
+-- ----------------------------------------------------------------------------
+CREATE TABLE ocorrencia_testemunha (
+    id_testemunha      INTEGER GENERATED ALWAYS AS IDENTITY,
+    id_ocorrencia      INTEGER NOT NULL,
+    nome               VARCHAR(120) NOT NULL,
+    tipo_interveniente VARCHAR(30) NOT NULL,
+    funcao             VARCHAR(100),
+    contacto           VARCHAR(30),
+    depoimento         TEXT,
+
+    CONSTRAINT pk_ocorrencia_testemunha PRIMARY KEY (id_testemunha),
+    CONSTRAINT fk_testemunha_ocorrencia
+        FOREIGN KEY (id_ocorrencia)
+        REFERENCES ocorrencia (id_ocorrencia)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT ck_testemunha_tipo
+        CHECK (tipo_interveniente IN ('PROFESSOR', 'FUNCIONARIO', 'OUTRO'))
+);
+
+-- ----------------------------------------------------------------------------
+-- 12. Tabela: medida (RF08 / RF09)
+-- Cada medida pertence a um aluno dentro de uma ocorrência específica.
+-- ----------------------------------------------------------------------------
+CREATE TABLE medida (
+    id_medida           INTEGER GENERATED ALWAYS AS IDENTITY,
+    id_ocorrencia_aluno INTEGER NOT NULL,
+    designacao          VARCHAR(120) NOT NULL,
+    descricao           TEXT NOT NULL,
+    data_aplicacao      DATE NOT NULL DEFAULT CURRENT_DATE,
+    prazo               DATE,
+    estado              VARCHAR(20) NOT NULL DEFAULT 'PENDENTE',
+    observacoes         TEXT,
+    data_actualizacao   TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_medida PRIMARY KEY (id_medida),
+    CONSTRAINT fk_medida_ocorrencia_aluno
+        FOREIGN KEY (id_ocorrencia_aluno)
+        REFERENCES ocorrencia_aluno (id_ocorrencia_aluno)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT ck_medida_estado
+        CHECK (estado IN ('PENDENTE', 'EM_CURSO', 'CUMPRIDA', 'INCUMPRIDA')),
+    CONSTRAINT ck_medida_prazo
+        CHECK (prazo IS NULL OR prazo >= data_aplicacao),
+    CONSTRAINT uq_medida_aluno_ocorrencia UNIQUE (id_ocorrencia_aluno, designacao)
+);
+
 -- ----------------------------------------------------------------------------
 -- Índices (chaves estrangeiras e campos de pesquisa frequente)
 -- ----------------------------------------------------------------------------
@@ -171,5 +275,15 @@ CREATE INDEX idx_turma_ano_lectivo ON turma (ano_lectivo);
 CREATE INDEX idx_aluno_id_turma ON aluno (id_turma);
 CREATE INDEX idx_aluno_nome ON aluno (nome);
 CREATE INDEX idx_telefone_aluno_id_aluno ON telefone_aluno (id_aluno);
+CREATE INDEX idx_ocorrencia_id_utilizador ON ocorrencia (id_utilizador);
+CREATE INDEX idx_ocorrencia_data ON ocorrencia (data_ocorrencia);
+CREATE INDEX idx_ocorrencia_tipo ON ocorrencia (tipo);
+CREATE INDEX idx_ocorrencia_aluno_id_ocorrencia ON ocorrencia_aluno (id_ocorrencia);
+CREATE INDEX idx_ocorrencia_aluno_id_aluno ON ocorrencia_aluno (id_aluno);
+CREATE INDEX idx_testemunha_id_ocorrencia ON ocorrencia_testemunha (id_ocorrencia);
+CREATE INDEX idx_medida_id_ocorrencia_aluno ON medida (id_ocorrencia_aluno);
+CREATE INDEX idx_medida_estado ON medida (estado);
+CREATE INDEX idx_medida_prazo ON medida (prazo);
+
 
 COMMIT;

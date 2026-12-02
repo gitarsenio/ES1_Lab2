@@ -1,30 +1,4 @@
 import express from 'express';
-<<<<<<< HEAD
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import healthRoutes from './routes/health.routes.js';
-import authRoutes from './routes/auth.routes.js';
-import { errorHandler } from './middlewares/error.middleware.js';
-
-const currentDirectory = dirname(fileURLToPath(import.meta.url));
-const frontendDirectory = resolve(currentDirectory, '../../frontend');
-
-export const app = express();
-
-app.disable('x-powered-by');
-app.use(express.json());
-
-// Rotas da API ficam sob o prefixo /api.
-app.use('/api', healthRoutes);
-app.use('/api', authRoutes);
-
-// O Express também disponibiliza os ficheiros estáticos do frontend.
-app.use(express.static(frontendDirectory));
-
-app.use((_request, response) => {
-  response.status(404).json({ message: 'Recurso não encontrado.' });
-});
-=======
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { dirname, resolve } from 'node:path';
@@ -33,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import healthRoutes from './routes/health.routes.js';
 import authRoutes from './routes/auth.routes.js';
 import accessRoutes from './routes/access.routes.js';
+import alunosRoutes from './routes/alunos.routes.js';
 import { errorHandler } from './middlewares/error.middleware.js';
 
 const currentDirectory = dirname(fileURLToPath(import.meta.url));
@@ -48,6 +23,7 @@ app.use(cookieParser());
 app.use('/api', healthRoutes);
 app.use('/api', authRoutes);
 app.use('/api', accessRoutes);
+app.use('/api', alunosRoutes);
 app.use('/api', (_request, response) => response.status(404).json({ message: 'Endpoint da API não encontrado.' }));
 
 if (existsSync(indexFile)) {
@@ -55,11 +31,8 @@ if (existsSync(indexFile)) {
   app.get(/^(?!\/api(?:\/|$)).*/, (_request, response) => response.sendFile(indexFile));
 } else {
   app.get(/^(?!\/api(?:\/|$)).*/, (_request, response) => {
-    response.status(503).type('text').send(
-      'Frontend ainda não compilado. Em desenvolvimento, execute npm run dev na pasta frontend e abra http://localhost:5173. Para produção, execute npm run build na pasta frontend.',
-    );
+    response.status(503).type('text').send('Frontend ainda não compilado. Execute npm run dev na pasta frontend durante o desenvolvimento ou npm run build para produção.');
   });
 }
->>>>>>> 5224278 (feat(sprint-2): concluir RF01, testes e documentação da sprint 2)
 
 app.use(errorHandler);
