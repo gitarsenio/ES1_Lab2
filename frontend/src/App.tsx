@@ -1,18 +1,24 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { AlertCircle, ArrowRight, LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { AlertCircle, ArrowRight, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { ApiError, authApi, type AuthUser, type UserRole } from './api';
+import Navbar, { type AppSection, type ThemeMode } from './components/Navbar';
 import AlunosPage from './pages/AlunosPage';
 
-type Theme = 'light' | 'dark';
 type AreaState = 'loading' | 'allowed' | 'denied' | 'error';
 
-const roleByAreaPath: Record<string, UserRole> = {
+const appSections: AppSection[] = ['painel', 'turmas', 'alunos', 'ocorrencias', 'medidas'];
+
+function isAppSection(value: string): value is AppSection {
+  return appSections.includes(value as AppSection);
+}
+
+const roleByAreaPath: Partial<Record<string, UserRole>> = {
   '/painel/administrador': 'ADMIN',
   '/painel/coordenador': 'COORDENADOR',
   '/painel/direccao': 'DIRECCAO',
 };
 
-function initialTheme(): Theme {
+function initialTheme(): ThemeMode {
   try {
     return localStorage.getItem('caderneta-digital-theme') === 'dark' ? 'dark' : 'light';
   } catch {
@@ -40,7 +46,7 @@ function Brand() {
   );
 }
 
-function ThemeButton({ theme, onToggle }: { theme: Theme; onToggle: () => void }) {
+function ThemeButton({ theme, onToggle }: { theme: ThemeMode; onToggle: () => void }) {
   const dark = theme === 'dark';
   return (
     <button
@@ -58,7 +64,7 @@ function ThemeButton({ theme, onToggle }: { theme: Theme; onToggle: () => void }
 
 function LoginPage({ onAuthenticated, theme, onToggleTheme }: {
   onAuthenticated: (user: AuthUser) => void;
-  theme: Theme;
+  theme: ThemeMode;
   onToggleTheme: () => void;
 }) {
   const [email, setEmail] = useState('');
@@ -125,33 +131,6 @@ function LoginPage({ onAuthenticated, theme, onToggleTheme }: {
   );
 }
 
-function AppHeader({ user, theme, onToggleTheme, onLogout, logoutError }: {
-  user: AuthUser;
-  theme: Theme;
-  onToggleTheme: () => void;
-  onLogout: () => void;
-  logoutError: string;
-}) {
-  return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 text-slate-950 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-100">
-      <div className="mx-auto flex min-h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Brand />
-        <div className="flex items-center gap-2">
-          <div className="hidden text-right sm:block">
-            <p className="text-sm font-semibold">{user.name}</p>
-            <p className="text-xs text-slate-600 dark:text-slate-300">{user.roleLabel}</p>
-          </div>
-          <ThemeButton theme={theme} onToggle={onToggleTheme} />
-          <button type="button" onClick={onLogout} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700" aria-label="Terminar sessão">
-            <LogOut size={17} aria-hidden="true" /><span className="hidden sm:inline">Sair</span>
-          </button>
-        </div>
-      </div>
-      {logoutError && <p role="alert" className="mx-auto max-w-7xl px-4 pb-2 text-sm text-red-700 dark:text-red-300 sm:px-6 lg:px-8">{logoutError}</p>}
-    </header>
-  );
-}
-
 function AreaLoading() {
   return <main className="flex min-h-screen items-center justify-center bg-slate-100 dark:bg-slate-950"><p role="status" className="text-sm font-semibold">A validar as permissões...</p></main>;
 }
@@ -185,15 +164,54 @@ function PageNotFound({ onGoHome }: { onGoHome: () => void }) {
     <main className="min-h-[calc(100vh-4.5rem)] bg-slate-100 px-4 py-10 text-slate-950 dark:bg-slate-950 dark:text-slate-100">
       <section className="mx-auto max-w-xl rounded-2xl bg-white p-7 shadow-sm dark:bg-slate-900">
         <h1 className="text-xl font-bold">Página não encontrada</h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Esta entrega contém apenas o módulo RF04 — Gestão de Alunos.</p>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">A secção solicitada não está disponível nesta versão da aplicação.</p>
         <button type="button" onClick={onGoHome} className="mt-5 min-h-11 rounded-xl bg-blue-800 px-5 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300">Ir para alunos</button>
       </section>
     </main>
   );
 }
 
+function SectionPlaceholder({ section }: { section: Exclude<AppSection, 'alunos'> }) {
+  const content: Record<Exclude<AppSection, 'alunos'>, { title: string; requirement: string; description: string }> = {
+    painel: {
+      title: 'Painel',
+      requirement: 'Visão geral da Caderneta Digital',
+      description: 'Os indicadores e resumos gerais serão apresentados nesta área quando o módulo de painel for desenvolvido.',
+    },
+    turmas: {
+      title: 'Turmas',
+      requirement: 'RF03 · Em desenvolvimento',
+      description: 'Esta área será integrada com a implementação de gestão de turmas. A navegação está preparada, mas ainda não existem operações deste módulo nesta entrega.',
+    },
+    ocorrencias: {
+      title: 'Ocorrências',
+      requirement: 'RF05, RF06 e RF07 · Em desenvolvimento',
+      description: 'Esta área será integrada com a implementação de registo e consulta de ocorrências. Ainda não existem operações deste módulo nesta entrega.',
+    },
+    medidas: {
+      title: 'Medidas',
+      requirement: 'RF08 e RF09 · Em desenvolvimento',
+      description: 'Esta área será integrada com a implementação de aplicação e acompanhamento de medidas. Ainda não existem operações deste módulo nesta entrega.',
+    },
+  };
+  const item = content[section];
+
+  return (
+    <main className="min-h-[calc(100vh-8rem)] bg-slate-100 px-4 py-8 text-slate-950 dark:bg-slate-950 dark:text-slate-100 sm:px-6 lg:px-8">
+      <section aria-labelledby="placeholder-title" className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-800 dark:text-blue-300">{item.requirement}</p>
+        <h1 id="placeholder-title" className="mt-2 text-2xl font-bold">{item.title}</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-700 dark:text-slate-300">{item.description}</p>
+        <p className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          Este separador é apenas um ponto de integração. A funcionalidade será adicionada pelo responsável do respectivo requisito.
+        </p>
+      </section>
+    </main>
+  );
+}
+
 export default function App() {
-  const [theme, setTheme] = useState<Theme>(initialTheme);
+  const [theme, setTheme] = useState<ThemeMode>(initialTheme);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [booting, setBooting] = useState(true);
   const [path, setPath] = useState(window.location.pathname);
@@ -290,8 +308,20 @@ export default function App() {
     }
   }
 
-  const goHome = () => user && navigate(alunoPath(user.homePath));
-  const isAlunoPath = user !== null && path === alunoPath(user.homePath);
+  const goHome = () => {
+    if (user) navigate(alunoPath(user.homePath));
+  };
+
+  const normalizedPath = path.replace(/\/+$/, '') || '/';
+  const normalizedHomePath = user?.homePath.replace(/\/+$/, '') ?? '';
+  const activeSectionValue = user
+    ? (normalizedPath === normalizedHomePath
+        ? 'alunos'
+        : normalizedPath.startsWith(`${normalizedHomePath}/`)
+          ? normalizedPath.slice(normalizedHomePath.length + 1)
+          : '')
+    : '';
+  const activeSection = isAppSection(activeSectionValue) ? activeSectionValue : null;
 
   if (booting) return <AreaLoading />;
   if (!user) return <LoginPage onAuthenticated={onAuthenticated} theme={theme} onToggleTheme={toggleTheme} />;
@@ -300,12 +330,30 @@ export default function App() {
   if (areaState === 'loading') return <AreaLoading />;
   if (areaState === 'denied') return <AccessDenied user={user} onGoHome={goHome} />;
   if (areaState === 'error') return <AreaError message={areaError} onRetry={() => setRetryKey((value) => value + 1)} />;
-  if (!isAlunoPath) return <PageNotFound onGoHome={goHome} />;
+  if (!activeSection) return <PageNotFound onGoHome={goHome} />;
 
   return (
     <div className="min-h-screen bg-slate-100 dark:bg-slate-950">
-      <AppHeader user={user} theme={theme} onToggleTheme={toggleTheme} onLogout={() => void onLogout()} logoutError={logoutError} />
-      <AlunosPage user={user} />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-slate-950 focus:shadow-lg focus:outline-none focus:ring-4 focus:ring-blue-500"
+      >
+        Saltar para o conteúdo principal
+      </a>
+      <Navbar
+        user={user}
+        activeSection={activeSection}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onLogout={() => void onLogout()}
+        onNavigate={navigate}
+        logoutError={logoutError}
+      />
+      <div id="main-content" tabIndex={-1} className="outline-none">
+        {activeSection === 'alunos'
+          ? <AlunosPage user={user} />
+          : <SectionPlaceholder section={activeSection} />}
+      </div>
     </div>
   );
 }
