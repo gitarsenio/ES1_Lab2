@@ -1,0 +1,311 @@
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { AlertCircle, ArrowRight, LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { ApiError, authApi, type AuthUser, type UserRole } from './api';
+import AlunosPage from './pages/AlunosPage';
+
+type Theme = 'light' | 'dark';
+type AreaState = 'loading' | 'allowed' | 'denied' | 'error';
+
+const roleByAreaPath: Record<string, UserRole> = {
+  '/painel/administrador': 'ADMIN',
+  '/painel/coordenador': 'COORDENADOR',
+  '/painel/direccao': 'DIRECCAO',
+};
+
+function initialTheme(): Theme {
+  try {
+    return localStorage.getItem('caderneta-digital-theme') === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+function alunoPath(homePath: string): string {
+  return `${homePath.replace(/\/$/, '')}/alunos`;
+}
+
+function areaPath(path: string): string {
+  return path.split('/').slice(0, 3).join('/');
+}
+
+function Brand() {
+  return (
+    <div className="flex min-w-0 items-center gap-3">
+      <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-700 text-sm font-black text-white">CD</span>
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-bold sm:text-base">Caderneta Digital</span>
+        <span className="block truncate text-xs text-slate-600 dark:text-slate-300">Gestão de alunos · RF04</span>
+      </span>
+    </div>
+  );
+}
+
+function ThemeButton({ theme, onToggle }: { theme: Theme; onToggle: () => void }) {
+  const dark = theme === 'dark';
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={dark ? 'Activar tema claro' : 'Activar tema escuro'}
+      aria-pressed={dark}
+      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+    >
+      {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+      <span className="hidden sm:inline">{dark ? 'Tema claro' : 'Tema escuro'}</span>
+    </button>
+  );
+}
+
+function LoginPage({ onAuthenticated, theme, onToggleTheme }: {
+  onAuthenticated: (user: AuthUser) => void;
+  theme: Theme;
+  onToggleTheme: () => void;
+}) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError('');
+    setLoading(true);
+    try {
+      const result = await authApi.login(email, password);
+      onAuthenticated(result.user);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Não foi possível iniciar sessão.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-100 text-slate-950 dark:bg-slate-950 dark:text-slate-100">
+      <header className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-5 sm:px-6 lg:px-8">
+        <Brand />
+        <ThemeButton theme={theme} onToggle={onToggleTheme} />
+      </header>
+      <div className="mx-auto grid min-h-[calc(100vh-88px)] max-w-7xl items-center gap-10 px-4 pb-10 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <section className="hidden rounded-3xl bg-slate-900 p-10 text-white shadow-xl lg:block">
+          <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600"><ShieldCheck size={28} aria-hidden="true" /></div>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-200">ISPTEC · Engenharia de Software I</p>
+          <h1 className="mt-3 text-4xl font-bold leading-tight">Gestão de alunos num único espaço.</h1>
+          <p className="mt-5 max-w-lg text-base leading-7 text-slate-300">Consulte e mantenha os registos dos alunos e os respectivos contactos, de acordo com o perfil e as permissões atribuídas.</p>
+          <div className="mt-9 rounded-2xl border border-white/15 bg-white/5 p-4 text-sm leading-6 text-slate-100">A sessão é protegida por cookie HttpOnly e o servidor valida o perfil em cada pedido.</div>
+        </section>
+        <section className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-9">
+          <h2 className="text-2xl font-bold">Iniciar sessão</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Introduza o e-mail e a palavra-passe associados à sua conta.</p>
+          <form className="mt-7 space-y-5" onSubmit={submit}>
+            <div>
+              <label htmlFor="email" className="mb-2 block text-sm font-semibold">E-mail institucional</label>
+              <input id="email" type="email" autoComplete="username" required maxLength={150} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nome@instituicao.ao" className="min-h-12 w-full rounded-xl border border-slate-400 bg-white px-4 text-base text-slate-950 outline-none focus-visible:ring-4 focus-visible:ring-blue-200 dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+            </div>
+            <div>
+              <label htmlFor="password" className="mb-2 block text-sm font-semibold">Palavra-passe</label>
+              <div className="flex min-h-12 overflow-hidden rounded-xl border border-slate-400 dark:border-slate-600">
+                <input id="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required maxLength={128} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Introduza a palavra-passe" className="min-w-0 flex-1 bg-transparent px-4 text-base outline-none" />
+                <button type="button" onClick={() => setShowPassword((value) => !value)} className="px-3 text-sm font-semibold text-blue-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:text-blue-200 dark:hover:bg-slate-700" aria-pressed={showPassword}>{showPassword ? 'Ocultar' : 'Mostrar'}</button>
+              </div>
+            </div>
+            {error && <div role="alert" className="flex gap-2 rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/40 dark:text-red-200"><AlertCircle size={18} aria-hidden="true" />{error}</div>}
+            <button type="submit" disabled={loading || !email.trim() || !password} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-800 px-5 py-3 text-sm font-bold text-white hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 disabled:cursor-not-allowed disabled:bg-slate-500">{loading ? 'A validar...' : 'Entrar'} {!loading && <ArrowRight size={17} aria-hidden="true" />}</button>
+          </form>
+          <div className="mt-7 rounded-xl bg-slate-50 p-4 text-xs leading-5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <p className="font-bold">Contas fictícias do seed.sql</p>
+            <p className="mt-2">Administrador: admin@escola.test · Admin@2026!</p>
+            <p>Coordenador: coordenador@escola.test · Coord@2026!</p>
+            <p>Direcção: direccao@escola.test · Direccao@2026!</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function AppHeader({ user, theme, onToggleTheme, onLogout, logoutError }: {
+  user: AuthUser;
+  theme: Theme;
+  onToggleTheme: () => void;
+  onLogout: () => void;
+  logoutError: string;
+}) {
+  return (
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 text-slate-950 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-100">
+      <div className="mx-auto flex min-h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <Brand />
+        <div className="flex items-center gap-2">
+          <div className="hidden text-right sm:block">
+            <p className="text-sm font-semibold">{user.name}</p>
+            <p className="text-xs text-slate-600 dark:text-slate-300">{user.roleLabel}</p>
+          </div>
+          <ThemeButton theme={theme} onToggle={onToggleTheme} />
+          <button type="button" onClick={onLogout} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700" aria-label="Terminar sessão">
+            <LogOut size={17} aria-hidden="true" /><span className="hidden sm:inline">Sair</span>
+          </button>
+        </div>
+      </div>
+      {logoutError && <p role="alert" className="mx-auto max-w-7xl px-4 pb-2 text-sm text-red-700 dark:text-red-300 sm:px-6 lg:px-8">{logoutError}</p>}
+    </header>
+  );
+}
+
+function AreaLoading() {
+  return <main className="flex min-h-screen items-center justify-center bg-slate-100 dark:bg-slate-950"><p role="status" className="text-sm font-semibold">A validar as permissões...</p></main>;
+}
+
+function AccessDenied({ user, onGoHome }: { user: AuthUser; onGoHome: () => void }) {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-5 dark:bg-slate-950">
+      <section className="max-w-md rounded-2xl bg-white p-7 text-center shadow dark:bg-slate-900">
+        <h1 className="text-xl font-bold">Acesso não autorizado</h1>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">O perfil {user.roleLabel} não tem permissão para esta área.</p>
+        <button type="button" onClick={onGoHome} className="mt-5 min-h-11 rounded-xl bg-blue-800 px-5 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300">Voltar à área de alunos</button>
+      </section>
+    </main>
+  );
+}
+
+function AreaError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-5 dark:bg-slate-950">
+      <section className="max-w-md rounded-2xl bg-white p-7 dark:bg-slate-900">
+        <h1 className="text-xl font-bold">Não foi possível validar o perfil</h1>
+        <p className="mt-2 text-sm">{message}</p>
+        <button type="button" onClick={onRetry} className="mt-5 min-h-11 rounded-xl bg-blue-800 px-5 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300">Tentar novamente</button>
+      </section>
+    </main>
+  );
+}
+
+function PageNotFound({ onGoHome }: { onGoHome: () => void }) {
+  return (
+    <main className="min-h-[calc(100vh-4.5rem)] bg-slate-100 px-4 py-10 text-slate-950 dark:bg-slate-950 dark:text-slate-100">
+      <section className="mx-auto max-w-xl rounded-2xl bg-white p-7 shadow-sm dark:bg-slate-900">
+        <h1 className="text-xl font-bold">Página não encontrada</h1>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Esta entrega contém apenas o módulo RF04 — Gestão de Alunos.</p>
+        <button type="button" onClick={onGoHome} className="mt-5 min-h-11 rounded-xl bg-blue-800 px-5 text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300">Ir para alunos</button>
+      </section>
+    </main>
+  );
+}
+
+export default function App() {
+  const [theme, setTheme] = useState<Theme>(initialTheme);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [booting, setBooting] = useState(true);
+  const [path, setPath] = useState(window.location.pathname);
+  const [areaState, setAreaState] = useState<AreaState>('loading');
+  const [areaError, setAreaError] = useState('');
+  const [logoutError, setLogoutError] = useState('');
+  const [retryKey, setRetryKey] = useState(0);
+
+  const navigate = useCallback((nextPath: string) => {
+    if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
+    setPath(nextPath);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setPath(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('caderneta-digital-theme', theme);
+    } catch {
+      // A preferência mantém-se em memória nesta sessão.
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    let active = true;
+    authApi.me().then(({ user: currentUser }) => {
+      if (!active) return;
+      setUser(currentUser);
+      const currentPath = window.location.pathname;
+      if (currentPath === '/' || currentPath === '/login' || currentPath === currentUser.homePath) {
+        navigate(alunoPath(currentUser.homePath));
+      }
+    }).catch((reason: unknown) => {
+      if (!active) return;
+      setUser(null);
+      if (window.location.pathname !== '/login') navigate('/login');
+      if (reason instanceof ApiError && reason.status !== 401) setAreaError(reason.message);
+    }).finally(() => {
+      if (active) setBooting(false);
+    });
+    return () => { active = false; };
+  }, [navigate]);
+
+  const expectedRole = useMemo(() => roleByAreaPath[areaPath(path)], [path]);
+
+  useEffect(() => {
+    if (!user || path !== user.homePath) return;
+    navigate(alunoPath(user.homePath));
+  }, [user, path, navigate]);
+
+  useEffect(() => {
+    if (!user || !expectedRole || user.role !== expectedRole) return;
+    let active = true;
+    setAreaState('loading');
+    setAreaError('');
+    authApi.validateArea(expectedRole).then(() => {
+      if (active) setAreaState('allowed');
+    }).catch((reason: unknown) => {
+      if (!active) return;
+      if (reason instanceof ApiError && reason.status === 403) setAreaState('denied');
+      else if (reason instanceof ApiError && reason.status === 401) {
+        setUser(null);
+        navigate('/login');
+      } else {
+        setAreaError(reason instanceof Error ? reason.message : 'Falha inesperada ao validar permissões.');
+        setAreaState('error');
+      }
+    });
+    return () => { active = false; };
+  }, [user, expectedRole, retryKey, navigate]);
+
+  const toggleTheme = () => setTheme((current) => current === 'dark' ? 'light' : 'dark');
+
+  function onAuthenticated(nextUser: AuthUser) {
+    setUser(nextUser);
+    setAreaState('loading');
+    navigate(alunoPath(nextUser.homePath));
+  }
+
+  async function onLogout() {
+    setLogoutError('');
+    try {
+      await authApi.logout();
+      setUser(null);
+      setAreaState('loading');
+      navigate('/login');
+    } catch (reason) {
+      setLogoutError(reason instanceof Error ? reason.message : 'Não foi possível terminar a sessão.');
+    }
+  }
+
+  const goHome = () => user && navigate(alunoPath(user.homePath));
+  const isAlunoPath = user !== null && path === alunoPath(user.homePath);
+
+  if (booting) return <AreaLoading />;
+  if (!user) return <LoginPage onAuthenticated={onAuthenticated} theme={theme} onToggleTheme={toggleTheme} />;
+  if (!expectedRole) return <PageNotFound onGoHome={goHome} />;
+  if (user.role !== expectedRole) return <AccessDenied user={user} onGoHome={goHome} />;
+  if (areaState === 'loading') return <AreaLoading />;
+  if (areaState === 'denied') return <AccessDenied user={user} onGoHome={goHome} />;
+  if (areaState === 'error') return <AreaError message={areaError} onRetry={() => setRetryKey((value) => value + 1)} />;
+  if (!isAlunoPath) return <PageNotFound onGoHome={goHome} />;
+
+  return (
+    <div className="min-h-screen bg-slate-100 dark:bg-slate-950">
+      <AppHeader user={user} theme={theme} onToggleTheme={toggleTheme} onLogout={() => void onLogout()} logoutError={logoutError} />
+      <AlunosPage user={user} />
+    </div>
+  );
+}
