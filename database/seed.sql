@@ -159,4 +159,117 @@ FROM (
 JOIN aluno a ON a.nome = v.aluno_nome
 ON CONFLICT (id_aluno, numero_telefone) DO NOTHING;
 
+
+-- ----------------------------------------------------------------------------
+-- 9. Ocorrências Fictícias (RF05)
+-- ----------------------------------------------------------------------------
+INSERT INTO ocorrencia
+    (id_utilizador, data_ocorrencia, hora_ocorrencia, local, tipo, gravidade, descricao)
+SELECT
+    u.id_utilizador,
+    v.data_ocorrencia::DATE,
+    v.hora_ocorrencia::TIME,
+    v.local,
+    v.tipo,
+    v.gravidade,
+    v.descricao
+FROM (
+    VALUES
+        ('coordenador@escola.test', '2026-11-25', '09:15', 'Pátio principal', 'CONFLITO ENTRE ALUNOS', 'MEDIA',
+         'Discussão verbal entre alunos durante o intervalo, interrompida pela intervenção de um funcionário.'),
+        ('coordenador@escola.test', '2026-11-27', '14:20', 'Corredor do bloco B', 'DANO MATERIAL', 'BAIXA',
+         'Foi identificado material escolar danificado no corredor após o intervalo.')
+) AS v (email, data_ocorrencia, hora_ocorrencia, local, tipo, gravidade, descricao)
+JOIN utilizador u ON u.email = v.email
+WHERE NOT EXISTS (
+    SELECT 1 FROM ocorrencia o
+    WHERE o.data_ocorrencia = v.data_ocorrencia::DATE
+      AND o.hora_ocorrencia = v.hora_ocorrencia::TIME
+      AND o.local = v.local
+      AND o.tipo = v.tipo
+      AND o.descricao = v.descricao
+);
+
+-- ----------------------------------------------------------------------------
+-- 10. Alunos envolvidos nas ocorrências (RF06)
+-- A primeira ocorrência demonstra a associação de alunos de turmas distintas.
+-- ----------------------------------------------------------------------------
+INSERT INTO ocorrencia_aluno (id_ocorrencia, id_aluno, participacao, observacao)
+SELECT o.id_ocorrencia, a.id_aluno, v.participacao, v.observacao
+FROM (
+    VALUES
+        ('2026-11-25'::DATE, '09:15'::TIME, 'Pátio principal', 'Bruno Sebastião', 'ENVOLVIDO', 'Participou na discussão verbal.'),
+        ('2026-11-25'::DATE, '09:15'::TIME, 'Pátio principal', 'Diogo Baptista', 'ENVOLVIDO', 'Participou na discussão verbal.'),
+        ('2026-11-27'::DATE, '14:20'::TIME, 'Corredor do bloco B', 'Inês Lourenço', 'ENVOLVIDO', 'Encontrava-se no local quando o dano foi identificado.')
+) AS v (data_ocorrencia, hora_ocorrencia, local, aluno_nome, participacao, observacao)
+JOIN ocorrencia o
+  ON o.data_ocorrencia = v.data_ocorrencia
+ AND o.hora_ocorrencia = v.hora_ocorrencia
+ AND o.local = v.local
+JOIN aluno a ON a.nome = v.aluno_nome
+WHERE NOT EXISTS (
+    SELECT 1 FROM ocorrencia_aluno oa
+    WHERE oa.id_ocorrencia = o.id_ocorrencia
+      AND oa.id_aluno = a.id_aluno
+);
+
+-- ----------------------------------------------------------------------------
+-- 11. Testemunhas Fictícias (RF07)
+-- ----------------------------------------------------------------------------
+INSERT INTO ocorrencia_testemunha
+    (id_ocorrencia, nome, tipo_interveniente, funcao, contacto, depoimento)
+SELECT o.id_ocorrencia, v.nome, v.tipo_interveniente, v.funcao, v.contacto, v.depoimento
+FROM (
+    VALUES
+        ('2026-11-25'::DATE, '09:15'::TIME, 'Pátio principal', 'Paulo Manuel', 'FUNCIONARIO',
+         'Auxiliar de pátio', '+244 900 100 001', 'Presenciou a discussão e separou os alunos.'),
+        ('2026-11-25'::DATE, '09:15'::TIME, 'Pátio principal', 'Rosa Domingos', 'PROFESSOR',
+         'Professora', '+244 900 100 002', 'Chegou ao local durante a intervenção.'),
+        ('2026-11-27'::DATE, '14:20'::TIME, 'Corredor do bloco B', 'Mário António', 'FUNCIONARIO',
+         'Auxiliar', '+244 900 100 003', 'Comunicou a existência do material danificado.')
+) AS v (data_ocorrencia, hora_ocorrencia, local, nome, tipo_interveniente, funcao, contacto, depoimento)
+JOIN ocorrencia o
+  ON o.data_ocorrencia = v.data_ocorrencia
+ AND o.hora_ocorrencia = v.hora_ocorrencia
+ AND o.local = v.local
+WHERE NOT EXISTS (
+    SELECT 1 FROM ocorrencia_testemunha t
+    WHERE t.id_ocorrencia = o.id_ocorrencia
+      AND t.nome = v.nome
+);
+
+-- ----------------------------------------------------------------------------
+-- 12. Medidas Fictícias (RF08 / RF09)
+-- ----------------------------------------------------------------------------
+INSERT INTO medida
+    (id_ocorrencia_aluno, designacao, descricao, data_aplicacao, prazo, estado, observacoes)
+SELECT oa.id_ocorrencia_aluno, v.designacao, v.descricao,
+       v.data_aplicacao::DATE, v.prazo::DATE, v.estado, v.observacoes
+FROM (
+    VALUES
+        ('2026-11-25'::DATE, '09:15'::TIME, 'Pátio principal', 'Bruno Sebastião',
+         'Reflexão orientada', 'Elaborar uma reflexão sobre a resolução pacífica de conflitos.',
+         '2026-11-26'::DATE, '2026-12-03'::DATE, 'EM_CURSO', 'Acompanhamento pelo coordenador.'),
+        ('2026-11-25'::DATE, '09:15'::TIME, 'Pátio principal', 'Diogo Baptista',
+         'Advertência verbal', 'Reforçar as regras de convivência e respeito mútuo.',
+         '2026-11-26'::DATE, '2026-12-03'::DATE, 'PENDENTE', 'Aguardar confirmação da conversa com o aluno.'),
+        ('2026-11-27'::DATE, '14:20'::TIME, 'Corredor do bloco B', 'Inês Lourenço',
+         'Reposição de material', 'Colaborar na reposição do material escolar danificado, após apuramento.',
+         '2026-11-28'::DATE, '2026-12-05'::DATE, 'PENDENTE', 'Medida sujeita à validação da direcção de turma.')
+) AS v (data_ocorrencia, hora_ocorrencia, local, aluno_nome, designacao, descricao,
+        data_aplicacao, prazo, estado, observacoes)
+JOIN ocorrencia o
+  ON o.data_ocorrencia = v.data_ocorrencia
+ AND o.hora_ocorrencia = v.hora_ocorrencia
+ AND o.local = v.local
+JOIN aluno a ON a.nome = v.aluno_nome
+JOIN ocorrencia_aluno oa
+  ON oa.id_ocorrencia = o.id_ocorrencia
+ AND oa.id_aluno = a.id_aluno
+WHERE NOT EXISTS (
+    SELECT 1 FROM medida m
+    WHERE m.id_ocorrencia_aluno = oa.id_ocorrencia_aluno
+      AND m.designacao = v.designacao
+);
+
 COMMIT;

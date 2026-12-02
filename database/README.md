@@ -1,25 +1,41 @@
-# Base de dados — Caderneta Digital
+# Base de dados — scripts originais do projecto
 
-A base de dados utiliza PostgreSQL 14 ou superior. Os scripts devem ser executados pela ordem abaixo.
+Os ficheiros SQL desta pasta foram mantidos conforme entregues no projecto original:
 
-## 1. Criar a base de dados
+- `create_database.sql`: cria a base `caderneta_digital` (executar uma única vez).
+- `schema.sql`: cria as tabelas e restrições do modelo relacional original.
+- `seed.sql`: insere perfis, contas e dados fictícios de demonstração. As palavras-passe são geradas como hashes bcrypt através de `pgcrypto` (`crypt` e `gen_salt('bf', 10)`).
 
-Com uma ligação à base administrativa `postgres`, execute `create_database.sql`. O script cria apenas a base `caderneta_digital` e deve ser executado uma única vez.
+## Ordem de execução
 
-## 2. Criar as tabelas
+Na raiz do repositório, com PostgreSQL instalado e activo:
 
-Ligue-se à base `caderneta_digital` e execute `schema.sql`. Este script cria as tabelas `perfil`, `turno`, `curso`, `classe`, `utilizador`, `turma`, `aluno` e `telefone_aluno`, bem como as respectivas chaves e índices.
+```bash
+sudo -u postgres psql -f database/create_database.sql
+sudo -u postgres psql -d caderneta_digital -f database/schema.sql
+sudo -u postgres psql -d caderneta_digital -f database/seed.sql
+```
 
-## 3. Inserir dados fictícios
+O primeiro comando cria a base de dados. Não o repita se `caderneta_digital` já existir. Os comandos seguintes criam as tabelas e inserem os dados iniciais.
 
-Na mesma base, execute `seed.sql`. O script carrega os três perfis, os turnos Manhã e Tarde, três turmas, seis alunos e telefones de demonstração. Também cria as contas usadas nos testes.
+> Esta pasta contém o esquema e dados iniciais da Sprint 2 e a actualização da Sprint 3 (Dia 1), com as tabelas `ocorrencia`, `ocorrencia_aluno`, `ocorrencia_testemunha` e `medida`, cobrindo a estrutura de dados dos RF05 a RF09. Os registos acrescentados ao `seed.sql` são fictícios e podem ser executados novamente sem duplicar os exemplos.
 
-| Perfil | E-mail | Palavra-passe |
+## Contas fictícias de demonstração
+
+| Perfil | E-mail | Palavra-passe inicial |
 |---|---|---|
 | Administrador | `admin@escola.test` | `Admin@2026!` |
-| Coordenador (Manhã) | `coordenador@escola.test` | `Coord@2026!` |
-| Direcção | `direccao@escola.test` | `Direccao@2026!` |
+| Coordenador de Turno | `coordenador@escola.test` | `Coord@2026!` |
+| Direcção Escolar | `direccao@escola.test` | `Direccao@2026!` |
 
-Todos os dados pessoais do ficheiro `seed.sql` são fictícios. Os hashes das palavras-passe são gerados no PostgreSQL com `pgcrypto`.
+Não são contas reais. As palavras-passe não são armazenadas em texto simples: o script `seed.sql` cria hashes bcrypt.
 
-> **Atenção:** `schema.sql` não é uma migração idempotente. Não o execute novamente sobre tabelas existentes. `seed.sql` evita inserir novamente vários dados através de verificações e restrições de unicidade, mas deve ser executado apenas depois de `schema.sql`.
+
+## Tabelas acrescentadas na Sprint 3 — Dia 1
+
+- `ocorrencia`: dados gerais da ocorrência e utilizador que a registou.
+- `ocorrencia_aluno`: associação de vários alunos a uma ocorrência, incluindo alunos de turmas diferentes.
+- `ocorrencia_testemunha`: testemunhas/intervenientes associados à ocorrência, sem necessidade de conta de utilizador.
+- `medida`: medida aplicada a um aluno no contexto de uma ocorrência, com prazo, estado e observações.
+
+Os estados permitidos para uma medida são `PENDENTE`, `EM_CURSO`, `CUMPRIDA` e `INCUMPRIDA`.
