@@ -1,8 +1,11 @@
+
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { AlertCircle, ArrowRight, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { ApiError, authApi, type AuthUser, type UserRole } from './api';
 import Navbar, { type AppSection, type ThemeMode } from './components/Navbar';
 import AlunosPage from './pages/AlunosPage';
+
+import HistoricoAlunoPage from './pages/HistoricoAlunoPage';
 
 type AreaState = 'loading' | 'allowed' | 'denied' | 'error';
 
@@ -314,15 +317,20 @@ export default function App() {
 
   const normalizedPath = path.replace(/\/+$/, '') || '/';
   const normalizedHomePath = user?.homePath.replace(/\/+$/, '') ?? '';
-  const activeSectionValue = user
+  const relativePath = user
     ? (normalizedPath === normalizedHomePath
         ? 'alunos'
         : normalizedPath.startsWith(`${normalizedHomePath}/`)
           ? normalizedPath.slice(normalizedHomePath.length + 1)
           : '')
     : '';
-  const activeSection = isAppSection(activeSectionValue) ? activeSectionValue : null;
-
+  const historyMatch = /^alunos\/(\d+)\/historico$/.exec(relativePath);
+  const historyAlunoId = historyMatch ? Number(historyMatch[1]) : null;
+  const activeSection: AppSection | null = historyAlunoId
+    ? 'alunos'
+    : isAppSection(relativePath)
+      ? relativePath
+      : null;
   if (booting) return <AreaLoading />;
   if (!user) return <LoginPage onAuthenticated={onAuthenticated} theme={theme} onToggleTheme={toggleTheme} />;
   if (!expectedRole) return <PageNotFound onGoHome={goHome} />;
@@ -349,10 +357,20 @@ export default function App() {
         onNavigate={navigate}
         logoutError={logoutError}
       />
-      <div id="main-content" tabIndex={-1} className="outline-none">
-        {activeSection === 'alunos'
-          ? <AlunosPage user={user} />
-          : <SectionPlaceholder section={activeSection} />}
+    <div id="main-content" tabIndex={-1} className="outline-none">
+        {historyAlunoId !== null ? (
+          <HistoricoAlunoPage
+            alunoId={historyAlunoId}
+            onBack={() => navigate(alunoPath(user.homePath))}
+          />
+        ) : activeSection === 'alunos' ? (
+          <AlunosPage
+            user={user}
+            onOpenHistory={(studentId) => navigate(`${alunoPath(user.homePath)}/${studentId}/historico`)}
+          />
+        ) : (
+          <SectionPlaceholder section={activeSection} />
+        )}
       </div>
     </div>
   );
