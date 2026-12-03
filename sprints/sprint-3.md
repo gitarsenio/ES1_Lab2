@@ -38,3 +38,25 @@
   * **O que fiz:** Trabalhei na elaboração do **modelo lógico relacional** (`docs/Caderneta_digita(modeloLogico)`) alinhado com as tabelas de ocorrências, testemunhas e medidas e validei os critérios de aceitação das *issues* da sprint no quadro `caderneta`.
   * **O que vou fazer:** Concluir o diagrama lógico actualizado após o fecho do modelo conceptual, rever o Pull Request de navegação da Margareth e iniciar a implementação do **[RF08–RF09] Aplicação e Acompanhamento de Medidas**.
   * **Impedimentos:** Aguardar a conclusão do modelo conceptual para fechar o mapeamento lógico sem divergências de chaves estrangeiras ou atributos.
+ 
+    ### 03/12/2026 (Semana 5 — Dia 2)
+
+* **Elidio Arsénio:**
+  * **O que fiz:** Concluí o módulo **[RF10] Histórico Cronológico Individual do Aluno** (endpoint `GET /api/alunos/:id/historico`, `alunosApi.ts`, `HistoricoAlunoPage.tsx`, ligação em `AlunosPage.tsx` e `App.tsx`), corrigi o mapeamento de sessão/utilizador (`authUser`) no controlador, validei o esquema/dados na base de dados após resolver o erro `42P01` (`relation "ocorrencia_aluno" does not exist`), executei os testes e obtive aprovação — somando-se a **RF08 e RF09**, já enviados ontem.
+  * **O que vou fazer:** Acompanhar o encerramento das entregas/testes da restante equipa e apoiar no fecho da sprint.
+  * **Impedimentos:** Nenhum da minha parte (trabalho concluído, testado e aprovado).
+
+* **Azael Emídio:**
+  * **O que fiz:** Trabalhei na modelação conceptual e física da base de dados (`schema.sql` e `seed.sql`) e no desenvolvimento do módulo de estrutura escolar e turmas (`RF03`), seguindo com a entrega em fase de testes.
+  * **O que vou fazer:** Concluir os testes/validações pendentes da minha parte e apoiar na revisão final do fecho.
+  * **Impedimentos:** Nenhum impedimento reportado na fase de testes.
+
+* **Feidao Décimo:**
+  * **O que fiz:** Trabalhei na modelação lógica relacional e nas funcionalidades/validações associadas às medidas e requisitos da sprint, seguindo com o trabalho em fase de testes.
+  * **O que vou fazer:** Concluir os testes/validações pendentes da minha parte e apoiar no encerramento da sprint.
+  * **Impedimentos:** Nenhum impedimento reportado na fase de testes.
+
+* **Margareth De Carvalho:**
+  * **O que fiz:** Trabalhei na navegação partilhada em React, usabilidade/acessibilidade (WCAG 2.2) e no módulo de ocorrências (`RF05–RF07`), seguindo com o trabalho em fase de testes.
+  * **O que vou fazer:** Concluir os testes/validações pendentes da minha parte e apoiar no encerramento da sprint.
+  * **Impedimentos:** Nenhum impedimento reportado na fase de testes.
