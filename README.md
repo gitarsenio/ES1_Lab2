@@ -164,3 +164,4 @@ ES1_Lab2/
 - Toda a alteração é desenvolvida num ramo próprio (`feat/...` ou `chore/...`) criado a partir da `main` actualizada.
 - Nenhuma pasta compilada (`dist/`) nem ficheiro `.env` é enviado para o repositório.
 - Todo o Pull Request referencia a respectiva issue (`Closes #n`) e exige revisão e aprovação (`Approve`) de outro membro antes do _merge_.
+  //
