@@ -1,14 +1,16 @@
-import express from 'express';
 import cookieParser from 'cookie-parser';
+import express from 'express';
 import helmet from 'helmet';
-import { dirname, resolve } from 'node:path';
 import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import healthRoutes from './routes/health.routes.js';
-import authRoutes from './routes/auth.routes.js';
+import { errorHandler } from './middlewares/error.middleware.js';
 import accessRoutes from './routes/access.routes.js';
 import alunosRoutes from './routes/alunos.routes.js';
-import { errorHandler } from './middlewares/error.middleware.js';
+import authRoutes from './routes/auth.routes.js';
+import healthRoutes from './routes/health.routes.js';
+import medidasRoutes from './routes/medidas.routes.js';
+
 
 const currentDirectory = dirname(fileURLToPath(import.meta.url));
 const frontendDirectory = resolve(currentDirectory, '../../frontend/dist');
@@ -24,6 +26,7 @@ app.use('/api', healthRoutes);
 app.use('/api', authRoutes);
 app.use('/api', accessRoutes);
 app.use('/api', alunosRoutes);
+app.use('/api', medidasRoutes);
 app.use('/api', (_request, response) => response.status(404).json({ message: 'Endpoint da API não encontrado.' }));
 
 if (existsSync(indexFile)) {
