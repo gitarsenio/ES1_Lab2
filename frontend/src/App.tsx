@@ -1,11 +1,10 @@
-
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { AlertCircle, ArrowRight, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ApiError, authApi, type AuthUser, type UserRole } from './api';
 import Navbar, { type AppSection, type ThemeMode } from './components/Navbar';
 import AlunosPage from './pages/AlunosPage';
-
 import HistoricoAlunoPage from './pages/HistoricoAlunoPage';
+import MedidasPage from './pages/MedidasPage';
 
 type AreaState = 'loading' | 'allowed' | 'denied' | 'error';
 
@@ -43,7 +42,7 @@ function Brand() {
       <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-700 text-sm font-black text-white">CD</span>
       <span className="min-w-0">
         <span className="block truncate text-sm font-bold sm:text-base">Caderneta Digital</span>
-        <span className="block truncate text-xs text-slate-600 dark:text-slate-300">Gestão de alunos · RF04</span>
+        <span className="block truncate text-xs text-slate-600 dark:text-slate-300">Gestão escolar · Caderneta Digital</span>
       </span>
     </div>
   );
@@ -100,8 +99,8 @@ function LoginPage({ onAuthenticated, theme, onToggleTheme }: {
         <section className="hidden rounded-3xl bg-slate-900 p-10 text-white shadow-xl lg:block">
           <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600"><ShieldCheck size={28} aria-hidden="true" /></div>
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-200">ISPTEC · Engenharia de Software I</p>
-          <h1 className="mt-3 text-4xl font-bold leading-tight">Gestão de alunos num único espaço.</h1>
-          <p className="mt-5 max-w-lg text-base leading-7 text-slate-300">Consulte e mantenha os registos dos alunos e os respectivos contactos, de acordo com o perfil e as permissões atribuídas.</p>
+          <h1 className="mt-3 text-4xl font-bold leading-tight">Gestão escolar num único espaço.</h1>
+          <p className="mt-5 max-w-lg text-base leading-7 text-slate-300">Consulte e mantenha os registos dos alunos, ocorrências e medidas aplicadas, de acordo com o perfil e as permissões atribuídas.</p>
           <div className="mt-9 rounded-2xl border border-white/15 bg-white/5 p-4 text-sm leading-6 text-slate-100">A sessão é protegida por cookie HttpOnly e o servidor valida o perfil em cada pedido.</div>
         </section>
         <section className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-9">
@@ -174,8 +173,8 @@ function PageNotFound({ onGoHome }: { onGoHome: () => void }) {
   );
 }
 
-function SectionPlaceholder({ section }: { section: Exclude<AppSection, 'alunos'> }) {
-  const content: Record<Exclude<AppSection, 'alunos'>, { title: string; requirement: string; description: string }> = {
+function SectionPlaceholder({ section }: { section: Exclude<AppSection, 'alunos' | 'medidas'> }) {
+  const content: Record<Exclude<AppSection, 'alunos' | 'medidas'>, { title: string; requirement: string; description: string }> = {
     painel: {
       title: 'Painel',
       requirement: 'Visão geral da Caderneta Digital',
@@ -190,11 +189,6 @@ function SectionPlaceholder({ section }: { section: Exclude<AppSection, 'alunos'
       title: 'Ocorrências',
       requirement: 'RF05, RF06 e RF07 · Em desenvolvimento',
       description: 'Esta área será integrada com a implementação de registo e consulta de ocorrências. Ainda não existem operações deste módulo nesta entrega.',
-    },
-    medidas: {
-      title: 'Medidas',
-      requirement: 'RF08 e RF09 · Em desenvolvimento',
-      description: 'Esta área será integrada com a implementação de aplicação e acompanhamento de medidas. Ainda não existem operações deste módulo nesta entrega.',
     },
   };
   const item = content[section];
@@ -357,7 +351,7 @@ export default function App() {
         onNavigate={navigate}
         logoutError={logoutError}
       />
-    <div id="main-content" tabIndex={-1} className="outline-none">
+      <div id="main-content" tabIndex={-1} className="outline-none">
         {historyAlunoId !== null ? (
           <HistoricoAlunoPage
             alunoId={historyAlunoId}
@@ -365,6 +359,11 @@ export default function App() {
           />
         ) : activeSection === 'alunos' ? (
           <AlunosPage
+            user={user}
+            onOpenHistory={(studentId) => navigate(`${alunoPath(user.homePath)}/${studentId}/historico`)}
+          />
+        ) : activeSection === 'medidas' ? (
+          <MedidasPage
             user={user}
             onOpenHistory={(studentId) => navigate(`${alunoPath(user.homePath)}/${studentId}/historico`)}
           />
