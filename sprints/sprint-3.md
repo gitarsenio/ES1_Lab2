@@ -60,3 +60,25 @@
   * **O que fiz:** Trabalhei na navegação partilhada em React, usabilidade/acessibilidade (WCAG 2.2) e no módulo de ocorrências (`RF05–RF07`), seguindo com o trabalho em fase de testes.
   * **O que vou fazer:** Concluir os testes/validações pendentes da minha parte e apoiar no encerramento da sprint.
   * **Impedimentos:** Nenhum impedimento reportado na fase de testes.
+
+### 04/12/2026 (Semana 6 — Dia 3)
+
+* **Elidio Arsénio:**
+  * **O que fiz:** Concluí o módulo **[RF10] Histórico Cronológico Individual do Aluno**, executei os testes e obtive aprovação — ficando a minha parte concluída (somando-se a **RF08 e RF09**, já enviados anteriormente).
+  * **O que vou fazer:** Acompanhar a conclusão da fase de testes das tarefas dos restantes membros e apoiar no encerramento da sprint.
+  * **Impedimentos:** Nenhum da minha parte (trabalho concluído, testado e aprovado).
+
+* **Feidao Décimo:**
+  * **O que fiz:** Enviei a minha tarefa prevista para a sprint (modelo lógico / medidas e validações associadas).
+  * **O que vou fazer:** Acompanhar a revisão/integração da entrega enviada e apoiar os testes e o fecho da sprint.
+  * **Impedimentos:** Nenhum impedimento bloqueante após o envio da tarefa.
+
+* **Azael Emídio:**
+  * **O que fiz:** Trabalhei na modelação conceptual e física da base de dados (`schema.sql` e `seed.sql`) e no módulo de estrutura escolar e turmas (`RF03`), estando a entrega em fase de testes.
+  * **O que vou fazer:** Concluir os testes pendentes da minha parte e apoiar na validação final da sprint.
+  * **Impedimentos:** Nenhum impedimento reportado na fase de testes.
+
+* **Margareth De Carvalho:**
+  * **O que fiz:** Trabalhei na navegação partilhada em React, acessibilidade/usabilidade e no registo de ocorrências (`RF05–RF07`), estando a entrega em fase de testes.
+  * **O que vou fazer:** Concluir os testes pendentes da minha parte e apoiar no encerramento da sprint.
+  * **Impedimentos:** Nenhum impedimento reportado na fase de testes.
