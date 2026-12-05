@@ -82,3 +82,26 @@
   * **O que fiz:** Trabalhei na navegação partilhada em React, acessibilidade/usabilidade e no registo de ocorrências (`RF05–RF07`), estando a entrega em fase de testes.
   * **O que vou fazer:** Concluir os testes pendentes da minha parte e apoiar no encerramento da sprint.
   * **Impedimentos:** Nenhum impedimento reportado na fase de testes.
+
+### 05/12/2026 (Semana 6 — Dia 4 / Último Dia da Sprint 3)
+
+* **Elidio Arsénio:**
+  * **O que fiz:** Concluí o módulo **[RF10] Histórico Cronológico Individual do Aluno**, executei os testes e obtive aprovação — ficando a minha parte concluída, testada e aprovada (somando-se a **RF08 e RF09**), em alinhamento com o fecho completo da sprint.
+  * **O que vou fazer:** Encerrar os registos finais da Sprint 3 (revisão, retrospectiva, medidas de fluxo e etiqueta `sprint-3`) e apoiar na transição para a próxima sprint.
+  * **Impedimentos:** Nenhum (trabalho concluído, testado e aprovado; sprint encerrada com tudo feito).
+
+* **Feidao Décimo:**
+  * **O que fiz:** Concluí e enviei a minha entrega prevista para a sprint (modelo lógico / medidas e validações associadas), com a fase de testes concluída.
+  * **O que vou fazer:** Participar no encerramento formal da Sprint 3 e na validação final do incremento.
+  * **Impedimentos:** Nenhum (entrega concluída e testada).
+
+* **Azael Emídio:**
+  * **O que fiz:** Concluí o trabalho da base de dados (`schema.sql` e `seed.sql` / modelos) e do módulo de estrutura escolar e turmas (`RF03`), com os testes concluídos.
+  * **O que vou fazer:** Participar no fecho da Sprint 3 e apoiar na preparação do próximo ciclo.
+  * **Impedimentos:** Nenhum (entrega concluída e testada).
+
+* **Margareth De Carvalho:**
+  * **O que fiz:** Concluí o trabalho da navegação partilhada em React, acessibilidade/usabilidade e registo de ocorrências (`RF05–RF07`), com os testes concluídos.
+  * **O que vou fazer:** Participar no encerramento da Sprint 3 e apoiar na organização do próximo ciclo.
+  * **Impedimentos:** Nenhum (entrega concluída e testa
+  * da).
