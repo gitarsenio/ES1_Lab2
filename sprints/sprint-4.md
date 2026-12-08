@@ -48,3 +48,26 @@
 
 * Aspecto genérico / "robotizado": A interface actual evidencia padrões visuais e textos com aspecto mecânico/artificial, pouco ligados à rotina real da gestão escolar e do acompanhamento pedagógico e disciplinar da Caderneta Digital.
 * Direcção para a Proposta de UI e Implementação: Tornar a interface mais natural, humana e alinhada ao contexto do projecto, mantendo o escopo restrito à melhoria de UX e UI (usabilidade, acessibilidade e adaptação a computador e telemóvel).
+
+
+### 08/12/2026
+
+* **Azael Emídio:**
+  * **O que fiz:** Trabalhei na escolha do modelo/molde do *frontend* para orientar a melhoria visual e de experiência de utilização da aplicação.
+  * **O que vou fazer:** Avançar na definição/aplicação do molde do *frontend* com o Elidio e rever *Pull Requests* da equipa.
+  * **Impedimentos:** Nenhum.
+
+* **Elidio Arsénio:**
+  * **O que fiz:** Participei na escolha do modelo/molde do *frontend* com o Azael e acompanhei o andamento do registo em `sprints/sprint-4.md`.
+  * **O que vou fazer:** Dar continuidade ao molde do *frontend* com o Azael, acompanhar o quadro e rever *Pull Requests*.
+  * **Impedimentos:** Nenhum.
+
+* **Feidao Décimo:**
+  * **O que fiz:** Trabalhei na análise do sistema em conjunto com a Margareth para apoiar o diagnóstico e os próximos passos.
+  * **O que vou fazer:** Concluir/aprofundar a análise do sistema com a Margareth e rever *Pull Requests* da equipa.
+  * **Impedimentos:** Nenhum.
+
+* **Margareth De Carvalho:**
+  * **O que fiz:** Colaborei na análise do sistema com o Feidao para levantar pontos de melhoria e alinhamento.
+  * **O que vou fazer:** Avançar na análise do sistema com o Feidao e rever *Pull Requests* da equipa.
+  * **Impedimentos:** Nenhum.
