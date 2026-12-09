@@ -97,7 +97,3 @@
   * **O que fiz:** Colaborei na análise do sistema com o Feidao com foco na melhoria da experiência de utilização e interface.
   * **O que vou fazer:** Apoiar a revisão/testes de UX e UI e rever *Pull Requests* da equipa.
   * **Impedimentos:** Nenhum.
-
-
-
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
