@@ -7,6 +7,12 @@ export interface AuthUser {
   role: UserRole;
   roleLabel: string;
   shiftId: number | null;
+<<<<<<< HEAD
+  shiftName: string | null;
+  homePath: string;
+}
+
+=======
   homePath: string;
 }
 
@@ -17,6 +23,7 @@ export interface SchoolClass {
   turno: string;
 }
 
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 export interface Student {
   id_aluno: number;
   nome: string;
@@ -40,7 +47,13 @@ export interface StudentPayload {
   telefones: string[];
 }
 
+<<<<<<< HEAD
+interface ApiErrorBody {
+  message?: string;
+}
+=======
 interface ApiErrorBody { message?: string; }
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 
 export class ApiError extends Error {
   constructor(message: string, public readonly status: number) {
@@ -55,7 +68,13 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     response = await fetch(`/api${path}`, {
       ...init,
       credentials: 'include',
+<<<<<<< HEAD
+      cache: 'no-store',
       headers: {
+        Accept: 'application/json',
+=======
+      headers: {
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
         ...(init.body ? { 'Content-Type': 'application/json' } : {}),
         ...init.headers,
       },
@@ -63,6 +82,31 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   } catch {
     throw new ApiError('Não foi possível contactar o servidor. Confirme se a API está em execução.', 0);
   }
+<<<<<<< HEAD
+
+  const body = (await response.json().catch(() => ({}))) as ApiErrorBody & T;
+  if (!response.ok) {
+    throw new ApiError(body.message ?? 'O pedido não foi concluído. Tente novamente.', response.status);
+  }
+  return body;
+}
+
+const areaPaths: Record<UserRole, string> = {
+  ADMIN: '/access/administrator',
+  COORDENADOR: '/access/coordinator',
+  DIRECCAO: '/access/direction',
+};
+
+export const authApi = {
+  login: (email: string, password: string) =>
+    apiRequest<{ user: AuthUser; message: string }>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    }),
+  me: () => apiRequest<{ user: AuthUser }>('/auth/me'),
+  logout: () => apiRequest<{ message: string }>('/auth/logout', { method: 'POST' }),
+  validateArea: (role: UserRole) => apiRequest<{ allowed: boolean; area: string }>(areaPaths[role]),
+=======
   const body = await response.json().catch(() => ({})) as ApiErrorBody & T;
   if (!response.ok) throw new ApiError(body.message ?? 'O pedido não foi concluído. Tente novamente.', response.status);
   return body as T;
@@ -101,4 +145,5 @@ export const alunosApi = {
     method: 'PUT', body: JSON.stringify(payload),
   }),
   remove: (id: number) => apiRequest<{ message: string }>(`/alunos/${id}`, { method: 'DELETE' }),
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 };

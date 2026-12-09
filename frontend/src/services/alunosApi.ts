@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+import { apiRequest, type Student, type StudentPayload } from '../api';
+=======
 import { apiRequest, type SchoolClass, type Student, type StudentPayload } from '../api';
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 
 export interface AlunosFilters {
   search?: string;
@@ -89,11 +93,14 @@ export const alunosApi = {
     return apiRequest<{ alunos: Student[] }>(`/alunos${query ? `?${query}` : ''}`);
   },
 
+<<<<<<< HEAD
+=======
   classes() {
     // Endpoint próprio do RF04 para não ocupar /api/turmas, reservado ao RF03.
     return apiRequest<{ turmas: SchoolClass[] }>('/alunos/turmas');
   },
 
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
   history(id: number) {
     return apiRequest<HistoricoAlunoResponse>(`/alunos/${id}/historico`);
   },

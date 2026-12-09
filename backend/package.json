@@ -2,14 +2,27 @@
   "name": "caderneta-digital-backend",
   "version": "1.1.0",
   "private": true,
+<<<<<<< HEAD
+  "description": "API da Caderneta Digital — autenticação, turmas, alunos, ocorrências, medidas e painel",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+=======
   "description": "API da Caderneta Digital — autenticação e gestão de alunos (RF01/RF04)",
   "type": "module",
   "engines": { "node": ">=22.0.0" },
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
+<<<<<<< HEAD
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/api.test.ts"
+=======
     "typecheck": "tsc --noEmit"
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

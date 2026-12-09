@@ -53,7 +53,11 @@ const MEDIDA_BADGE: Record<EstadoMedida, string> = {
   PENDENTE:
     'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200',
   EM_CURSO:
+<<<<<<< HEAD
+    'border-purple-300 bg-purple-50 text-purple-900 dark:border-purple-800 dark:bg-purple-950/50 dark:text-purple-200',
+=======
     'border-blue-300 bg-blue-50 text-blue-900 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200',
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
   CUMPRIDA:
     'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200',
   INCUMPRIDA:
@@ -126,8 +130,13 @@ export default function HistoricoAlunoPage({ alunoId, onBack }: HistoricoAlunoPa
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
+<<<<<<< HEAD
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-purple-800 dark:text-purple-300">
+              Histórico individual
+=======
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-800 dark:text-blue-300">
               RF10 · Histórico Individual do Aluno
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
             </p>
             <h1 className="mt-1 text-2xl font-bold sm:text-3xl">
               {data ? data.aluno.nome : 'Histórico do aluno'}
@@ -137,7 +146,11 @@ export default function HistoricoAlunoPage({ alunoId, onBack }: HistoricoAlunoPa
           <button
             type="button"
             onClick={onBack}
+<<<<<<< HEAD
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+=======
             className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
           >
             <ArrowLeft size={17} aria-hidden="true" />
             Voltar à lista de alunos
@@ -244,9 +257,15 @@ export default function HistoricoAlunoPage({ alunoId, onBack }: HistoricoAlunoPa
                   {data.resumo.medidas_pendentes}
                 </p>
               </div>
+<<<<<<< HEAD
+              <div className="rounded-2xl border border-purple-200 bg-purple-50 p-4 dark:border-purple-900/70 dark:bg-purple-950/40">
+                <p className="text-xs font-semibold text-purple-900 dark:text-purple-200">Em Curso</p>
+                <p className="mt-1 text-2xl font-bold text-purple-900 dark:text-purple-100">
+=======
               <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900/70 dark:bg-blue-950/40">
                 <p className="text-xs font-semibold text-blue-900 dark:text-blue-200">Em Curso</p>
                 <p className="mt-1 text-2xl font-bold text-blue-900 dark:text-blue-100">
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
                   {data.resumo.medidas_em_curso}
                 </p>
               </div>
@@ -282,7 +301,11 @@ export default function HistoricoAlunoPage({ alunoId, onBack }: HistoricoAlunoPa
                   id="filtro-gravidade"
                   value={gravidadeFilter}
                   onChange={(event) => setGravidadeFilter(event.target.value)}
+<<<<<<< HEAD
+                  className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+=======
                   className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
                 >
                   <option value="TODAS">Todas as gravidades</option>
                   <option value="BAIXA">Baixa</option>
@@ -303,7 +326,11 @@ export default function HistoricoAlunoPage({ alunoId, onBack }: HistoricoAlunoPa
                   id="filtro-medida"
                   value={medidaFilter}
                   onChange={(event) => setMedidaFilter(event.target.value)}
+<<<<<<< HEAD
+                  className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+=======
                   className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
                 >
                   <option value="TODAS">Todos os estados</option>
                   <option value="PENDENTE">Com medida pendente</option>

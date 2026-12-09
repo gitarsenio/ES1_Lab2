@@ -1,6 +1,12 @@
 import type { Request, Response } from 'express';
 import type { PoolClient } from 'pg';
+<<<<<<< HEAD
+import { parsePositiveInt } from '../utils/validation.js';
 import { databasePool } from '../config/database.js';
+import { errorCode } from '../utils/validation.js';
+=======
+import { databasePool } from '../config/database.js';
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 
 const STUDENT_STATES = ['ACTIVO', 'INACTIVO', 'TRANSFERIDO'] as const;
 type StudentState = typeof STUDENT_STATES[number];
@@ -19,10 +25,13 @@ function isCoordinator(request: Request): boolean {
   return request.authUser?.role === 'COORDENADOR';
 }
 
+<<<<<<< HEAD
+=======
 function parsePositiveInt(value: unknown): number | null {
   const parsed = typeof value === 'number' ? value : Number(value);
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
 }
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 
 function parseInput(body: unknown): { input?: StudentInput; error?: string } {
   if (!body || typeof body !== 'object') return { error: 'Envie os dados do aluno.' };
@@ -130,6 +139,8 @@ export async function listAlunos(request: Request, response: Response): Promise<
   response.json({ alunos: result.rows });
 }
 
+<<<<<<< HEAD
+=======
 export async function listTurmas(request: Request, response: Response): Promise<void> {
   const user = request.authUser;
   if (!user) { response.status(401).json({ message: 'Inicie sessão para consultar as turmas.' }); return; }
@@ -145,6 +156,7 @@ export async function listTurmas(request: Request, response: Response): Promise<
   );
   response.json({ turmas: result.rows });
 }
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 
 export async function createAluno(request: Request, response: Response): Promise<void> {
   const parsed = parseInput(request.body);
@@ -246,6 +258,15 @@ export async function deleteAluno(request: Request, response: Response): Promise
     response.json({ message: 'Aluno removido com sucesso.' });
   } catch (error) {
     await client.query('ROLLBACK').catch(() => undefined);
+<<<<<<< HEAD
+    if (errorCode(error) === '23503') {
+      response.status(409).json({ message: 'Este aluno tem ocorrências registadas e não pode ser removido. Pode marcá-lo como Inactivo ou Transferido.' });
+      return;
+    }
+    throw error;
+  } finally { client.release(); }
+}
+=======
     throw error;
   } finally { client.release(); }
 }
@@ -559,3 +580,4 @@ export async function getHistoricoAluno(req: Request, res: Response): Promise<vo
     res.status(500).json({ message: 'Não foi possível carregar o histórico individual do aluno.' });
   }
 }
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9

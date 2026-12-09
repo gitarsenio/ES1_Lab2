@@ -1,3 +1,23 @@
+<<<<<<< HEAD
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ApiError, authApi, type AuthUser, type UserRole } from './api';
+import AppShell, { type AppSection } from './components/AppShell';
+import { AccessDenied, AreaError, AreaLoading, PageNotFound } from './components/StatusScreens';
+import { type ThemeMode } from './components/ThemeToggle';
+import AlunosPage from './pages/AlunosPage';
+import HistoricoAlunoPage from './pages/HistoricoAlunoPage';
+import LoginPage from './pages/LoginPage';
+import MedidasPage from './pages/MedidasPage';
+import OcorrenciasPage from './pages/OcorrenciasPage';
+import PainelPage from './pages/PainelPage';
+import TurmasPage from './pages/TurmasPage';
+
+type AreaState = 'loading' | 'allowed' | 'denied' | 'error';
+
+const THEME_KEY = 'caderneta-digital-theme';
+const appSections: AppSection[] = ['painel', 'turmas', 'alunos', 'ocorrencias', 'medidas'];
+
+=======
 import { AlertCircle, ArrowRight, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ApiError, authApi, type AuthUser, type UserRole } from './api';
@@ -14,28 +34,45 @@ function isAppSection(value: string): value is AppSection {
   return appSections.includes(value as AppSection);
 }
 
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 const roleByAreaPath: Partial<Record<string, UserRole>> = {
   '/painel/administrador': 'ADMIN',
   '/painel/coordenador': 'COORDENADOR',
   '/painel/direccao': 'DIRECCAO',
 };
 
+<<<<<<< HEAD
+function isAppSection(value: string): value is AppSection {
+  return appSections.includes(value as AppSection);
+}
+
+function initialTheme(): ThemeMode {
+  try {
+    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+=======
 function initialTheme(): ThemeMode {
   try {
     return localStorage.getItem('caderneta-digital-theme') === 'dark' ? 'dark' : 'light';
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
   } catch {
     return 'light';
   }
 }
 
+<<<<<<< HEAD
+/** Primeiros três segmentos do caminho, por exemplo /painel/coordenador. */
+=======
 function alunoPath(homePath: string): string {
   return `${homePath.replace(/\/$/, '')}/alunos`;
 }
 
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 function areaPath(path: string): string {
   return path.split('/').slice(0, 3).join('/');
 }
 
+<<<<<<< HEAD
+=======
 function Brand() {
   return (
     <div className="flex min-w-0 items-center gap-3">
@@ -207,6 +244,7 @@ function SectionPlaceholder({ section }: { section: Exclude<AppSection, 'alunos'
   );
 }
 
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(initialTheme);
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -231,14 +269,37 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     try {
+<<<<<<< HEAD
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // A preferência mantém-se apenas nesta sessão do navegador.
+=======
       localStorage.setItem('caderneta-digital-theme', theme);
     } catch {
       // A preferência mantém-se em memória nesta sessão.
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
     }
   }, [theme]);
 
   useEffect(() => {
     let active = true;
+<<<<<<< HEAD
+    authApi.me()
+      .then(({ user: currentUser }) => {
+        if (!active) return;
+        setUser(currentUser);
+        if (['/', '/login'].includes(window.location.pathname)) navigate(currentUser.homePath);
+      })
+      .catch((reason: unknown) => {
+        if (!active) return;
+        setUser(null);
+        if (window.location.pathname !== '/login') navigate('/login');
+        if (reason instanceof ApiError && reason.status !== 401) setAreaError(reason.message);
+      })
+      .finally(() => {
+        if (active) setBooting(false);
+      });
+=======
     authApi.me().then(({ user: currentUser }) => {
       if (!active) return;
       setUser(currentUser);
@@ -254,21 +315,45 @@ export default function App() {
     }).finally(() => {
       if (active) setBooting(false);
     });
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
     return () => { active = false; };
   }, [navigate]);
 
   const expectedRole = useMemo(() => roleByAreaPath[areaPath(path)], [path]);
 
   useEffect(() => {
+<<<<<<< HEAD
+=======
     if (!user || path !== user.homePath) return;
     navigate(alunoPath(user.homePath));
   }, [user, path, navigate]);
 
   useEffect(() => {
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
     if (!user || !expectedRole || user.role !== expectedRole) return;
     let active = true;
     setAreaState('loading');
     setAreaError('');
+<<<<<<< HEAD
+    authApi.validateArea(expectedRole)
+      .then(() => { if (active) setAreaState('allowed'); })
+      .catch((reason: unknown) => {
+        if (!active) return;
+        if (reason instanceof ApiError && reason.status === 403) {
+          setAreaState('denied');
+        } else if (reason instanceof ApiError && reason.status === 401) {
+          setUser(null);
+          navigate('/login');
+        } else {
+          setAreaError(reason instanceof Error ? reason.message : 'Falha inesperada ao validar permissões.');
+          setAreaState('error');
+        }
+      });
+    return () => { active = false; };
+  }, [user, expectedRole, retryKey, navigate]);
+
+  const toggleTheme = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+=======
     authApi.validateArea(expectedRole).then(() => {
       if (active) setAreaState('allowed');
     }).catch((reason: unknown) => {
@@ -286,11 +371,16 @@ export default function App() {
   }, [user, expectedRole, retryKey, navigate]);
 
   const toggleTheme = () => setTheme((current) => current === 'dark' ? 'light' : 'dark');
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 
   function onAuthenticated(nextUser: AuthUser) {
     setUser(nextUser);
     setAreaState('loading');
+<<<<<<< HEAD
+    navigate(nextUser.homePath);
+=======
     navigate(alunoPath(nextUser.homePath));
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
   }
 
   async function onLogout() {
@@ -305,6 +395,57 @@ export default function App() {
     }
   }
 
+<<<<<<< HEAD
+  if (booting) return <AreaLoading />;
+  if (!user) return <LoginPage onAuthenticated={onAuthenticated} theme={theme} onToggleTheme={toggleTheme} />;
+  if (!expectedRole) return <PageNotFound onGoHome={() => navigate(user.homePath)} />;
+  if (user.role !== expectedRole) return <AccessDenied user={user} onGoHome={() => navigate(user.homePath)} />;
+  if (areaState === 'loading') return <AreaLoading />;
+  if (areaState === 'denied') return <AccessDenied user={user} onGoHome={() => navigate(user.homePath)} />;
+  if (areaState === 'error') return <AreaError message={areaError} onRetry={() => setRetryKey((value) => value + 1)} />;
+
+  const home = user.homePath.replace(/\/$/, '');
+  const relativePath = path.replace(/\/+$/, '').slice(home.length).replace(/^\//, '');
+  const historyMatch = /^alunos\/(\d+)\/historico$/.exec(relativePath);
+  const historyAlunoId = historyMatch ? Number(historyMatch[1]) : null;
+  const activeSection: AppSection | null = historyAlunoId !== null
+    ? 'alunos'
+    : relativePath === '' ? 'painel' : isAppSection(relativePath) ? relativePath : null;
+
+  if (!activeSection) return <PageNotFound onGoHome={() => navigate(user.homePath)} />;
+
+  const sectionPath = (section: AppSection) => (section === 'painel' ? home : `${home}/${section}`);
+  const openHistory = (studentId: number) => navigate(`${sectionPath('alunos')}/${studentId}/historico`);
+
+  let content;
+  if (historyAlunoId !== null) {
+    content = <HistoricoAlunoPage alunoId={historyAlunoId} onBack={() => navigate(sectionPath('alunos'))} />;
+  } else if (activeSection === 'painel') {
+    content = <PainelPage user={user} onNavigate={(section) => navigate(sectionPath(section))} />;
+  } else if (activeSection === 'turmas') {
+    content = <TurmasPage user={user} />;
+  } else if (activeSection === 'alunos') {
+    content = <AlunosPage user={user} onOpenHistory={openHistory} />;
+  } else if (activeSection === 'ocorrencias') {
+    content = <OcorrenciasPage user={user} />;
+  } else {
+    content = <MedidasPage user={user} onOpenHistory={openHistory} />;
+  }
+
+  return (
+    <AppShell
+      user={user}
+      activeSection={activeSection}
+      sectionPath={sectionPath}
+      theme={theme}
+      onToggleTheme={toggleTheme}
+      onNavigate={navigate}
+      onLogout={() => void onLogout()}
+      logoutError={logoutError}
+    >
+      {content}
+    </AppShell>
+=======
   const goHome = () => {
     if (user) navigate(alunoPath(user.homePath));
   };
@@ -372,5 +513,6 @@ export default function App() {
         )}
       </div>
     </div>
+>>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
   );
 }
