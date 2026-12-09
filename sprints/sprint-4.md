@@ -71,3 +71,30 @@
   * **O que fiz:** Colaborei na análise do sistema com o Feidao para levantar pontos de melhoria e alinhamento.
   * **O que vou fazer:** Avançar na análise do sistema com o Feidao e rever *Pull Requests* da equipa.
   * **Impedimentos:** Nenhum.
+
+
+
+### 09/12/2026
+
+* **Elidio Arsénio:**
+  * **O que fiz:** Avancei no desenvolvimento do *frontend* com base no modelo escolhido e acompanhei o registo em `sprints/sprint-4.md`.
+  * **O que vou fazer:** Seguir com a validação/ajustes finais de UX e UI e rever *Pull Requests*.
+  * **Impedimentos:** Nenhum.
+
+* **Azael Emídio:**
+  * **O que fiz:** Trabalhei no desenvolvimento do *frontend* aplicando o molde definido para a melhoria de interface visual e experiência de utilização.
+  * **O que vou fazer:** Apoiar os testes e ajustes finais de UX e UI e rever *Pull Requests* da equipa.
+  * **Impedimentos:** Nenhum.
+
+* **Feidao Décimo:**
+  * **O que fiz:** Avancei na análise do sistema com a Margareth para apoiar o alinhamento da experiência de utilização.
+  * **O que vou fazer:** Concluir a análise/apoio aos testes de UX e UI e rever *Pull Requests* da equipa.
+  * **Impedimentos:** Nenhum.
+
+* **Margareth De Carvalho:**
+  * **O que fiz:** Colaborei na análise do sistema com o Feidao com foco na melhoria da experiência de utilização e interface.
+  * **O que vou fazer:** Apoiar a revisão/testes de UX e UI e rever *Pull Requests* da equipa.
+  * **Impedimentos:** Nenhum.
+
+
+
