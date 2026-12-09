@@ -71,8 +71,6 @@
   * **O que fiz:** Colaborei na análise do sistema com o Feidao para levantar pontos de melhoria e alinhamento.
   * **O que vou fazer:** Avançar na análise do sistema com o Feidao e rever *Pull Requests* da equipa.
   * **Impedimentos:** Nenhum.
-<<<<<<< HEAD
-=======
 
 
 
