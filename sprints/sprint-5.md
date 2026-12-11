@@ -58,3 +58,27 @@
 | **Tempo de ciclo (*Cycle Time*)** | *(preencher em 13/12)* | Tempo de ciclo de 3 *issues* concluídas |
 
 **Interpretação:** *(A preencher no fecho da sprint.)*
+
+### 11/12/2026 (Semana 9 — Dia 2)
+
+> **Estado do quadro `caderneta`:** `Backlog: 0` | `Ready: 0` | `In progress: 1/3` | `In review: 2/5` | `Done: 3` *(redistribuição aplicada: Elidio assumiu UML e Processo; Margareth e Azael assumiram o Deploy em par).*
+
+* **Elidio Arsénio:**
+  * **O que fiz:** Concluí e integrei na `main` o diagrama de casos de uso actualizado (`[UML]`, PR #54) e a actualização/justificação das ferramentas em `docs/processo.md` (`[Processo]`, #53), movendo ambos os cartões para **Done**. Limpei ainda todos os marcadores de conflito de *merge* em 20 ficheiros de `backend/` e `frontend/` na branch `fix/eliminar-conflitos`, restaurei o tipo `SchoolClass` e o método `alunosApi.classes()`, e validei a compilação (`npm run build`) sem erros.
+  * **O que vou fazer:** Concluir a aprovação e o *merge* do PR `fix/eliminar-conflitos` na `main`, fechar a revisão dos dois cartões em **In review** (`[UI/UX]` e testes de usabilidade) e apoiar a equipa na validação da publicação online (Render + Neon).
+  * **Impedimentos:** Foram encontrados marcadores de conflito de *merge* gravados na `main` em `backend/` e `frontend/` (já resolvidos na branch `fix/eliminar-conflitos`, a aguardar revisão e *merge*).
+
+* **Feidao Décimo:**
+  * **O que fiz:** Concluí e integrei o ajuste do levantamento de requisitos ao sistema implementado (`[Docs]`, movido para **Done**) e mantive em revisão os cartões `[Sprint 4 - 4/4] Testes de usabilidade, acessibilidade e responsividade (UX/UI)` e `[UI/UX] Melhoria da interface visual e experiência de utilização`.
+  * **O que vou fazer:** Rever e aprovar o PR `fix/eliminar-conflitos`, concluir o fecho dos dois cartões em **In review** e validar os fluxos de interface após a limpeza dos conflitos.
+  * **Impedimentos:** A aguardar revisão final e integração dos cartões que se encontram em **In review**.
+
+* **Margareth De Carvalho:**
+  * **O que fiz:** Assumi em par com o Azael a tarefa `[Deploy] Hospedar a Caderneta Digital online e actualizar o README.md` (em **In progress**), alinhei a estratégia de hospedagem gratuita (Render + Neon) e acompanhei a revisão de `[UI/UX]`.
+  * **O que vou fazer:** Configurar o serviço web no Render (servindo `backend` e `frontend/dist`), testar o login dos três perfis fictícios em computador e telemóvel, actualizar o `README.md` com o URL público e rever *Pull Requests* pendentes.
+  * **Impedimentos:** Dependência do *merge* da branch `fix/eliminar-conflitos` na `main` para o *build* da hospedagem executar sem erros.
+
+* **Azael Emídio:**
+  * **O que fiz:** Iniciei em par com a Margareth a tarefa `[Deploy] Hospedar a Caderneta Digital online e actualizar o README.md` (em **In progress**) e acompanhei a revisão da tarefa `[UI/UX]`.
+  * **O que vou fazer:** Configurar a base de dados PostgreSQL no Neon com `database/schema.sql` e `database/seed.sql`, validar a ligação SSL/variáveis de ambiente no servidor online e rever o PR `fix/eliminar-conflitos`.
+  * **Impedimentos:** Dependência do *merge* da branch `fix/eliminar-conflitos` na `main` para publicar a versão estável.
