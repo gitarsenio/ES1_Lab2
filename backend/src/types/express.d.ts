@@ -9,10 +9,7 @@ declare global {
         email: string;
         role: UserRole;
         shiftId: number | null;
-<<<<<<< HEAD
         shiftName: string | null;
-=======
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
       };
     }
   }
