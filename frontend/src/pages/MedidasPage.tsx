@@ -113,11 +113,7 @@ function MedidaForm({
   }
 
   const fieldClass =
-<<<<<<< HEAD
     'mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 outline-none focus-visible:ring-4 focus-visible:ring-purple-200 dark:border-slate-600 dark:bg-slate-800 dark:text-white';
-=======
-    'mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 outline-none focus-visible:ring-4 focus-visible:ring-blue-200 dark:border-slate-600 dark:bg-slate-800 dark:text-white';
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
 
   return (
     <div
@@ -135,11 +131,7 @@ function MedidaForm({
       >
         <div className="mb-5 flex items-center justify-between gap-3">
           <div>
-<<<<<<< HEAD
             <p className="text-xs font-bold uppercase tracking-wide text-purple-700 dark:text-purple-300">
-=======
-            <p className="text-xs font-bold uppercase tracking-wide text-blue-700 dark:text-blue-300">
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
               {medida ? 'Acompanhamento de medida (RF09)' : 'Aplicação de medida (RF08)'}
             </p>
             <h2 id="medida-form-title" className="mt-1 text-xl font-bold">
@@ -151,11 +143,7 @@ function MedidaForm({
             onClick={onClose}
             disabled={saving}
             aria-label="Fechar formulário"
-<<<<<<< HEAD
             className="rounded-lg p-2 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-300 dark:hover:bg-slate-800"
-=======
-            className="rounded-lg p-2 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:hover:bg-slate-800"
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -283,11 +271,7 @@ function MedidaForm({
             <button
               type="submit"
               disabled={saving || !form.ocorrenciaAlunoId}
-<<<<<<< HEAD
               className="min-h-11 rounded-xl bg-purple-800 px-5 text-sm font-bold text-white hover:bg-purple-900 disabled:opacity-60"
-=======
-              className="min-h-11 rounded-xl bg-blue-800 px-5 text-sm font-bold text-white hover:bg-blue-900 disabled:opacity-60"
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
             >
               {saving ? 'A guardar...' : 'Guardar medida'}
             </button>
@@ -393,11 +377,7 @@ export default function MedidasPage({
 
         <section className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-<<<<<<< HEAD
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-purple-800 dark:text-purple-300">
-=======
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-800 dark:text-blue-300">
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
               {user.roleLabel}
               {user.role === 'COORDENADOR' ? ' · Turno atribuído' : ''}
             </p>
@@ -416,11 +396,7 @@ export default function MedidasPage({
                 setNotice('');
                 setError('');
               }}
-<<<<<<< HEAD
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-purple-800 px-5 text-sm font-bold text-white shadow-sm hover:bg-purple-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-300"
-=======
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-800 px-5 text-sm font-bold text-white shadow-sm hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
             >
               <Plus size={18} aria-hidden="true" />
               Aplicar medida
@@ -436,11 +412,7 @@ export default function MedidasPage({
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Em curso</p>
-<<<<<<< HEAD
             <p className="mt-1 text-2xl font-bold text-purple-700 dark:text-purple-300">{emCurso}</p>
-=======
-            <p className="mt-1 text-2xl font-bold text-blue-700 dark:text-blue-300">{emCurso}</p>
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Cumpridas</p>
@@ -464,11 +436,7 @@ export default function MedidasPage({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Escreva para pesquisar..."
-<<<<<<< HEAD
                 className="min-h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 text-sm font-normal outline-none focus-visible:ring-4 focus-visible:ring-purple-200 dark:border-slate-600 dark:bg-slate-800"
-=======
-                className="min-h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 text-sm font-normal outline-none focus-visible:ring-4 focus-visible:ring-blue-200 dark:border-slate-600 dark:bg-slate-800"
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
               />
             </span>
           </label>
@@ -477,11 +445,7 @@ export default function MedidasPage({
             <select
               value={stateFilter}
               onChange={(e) => setStateFilter(e.target.value)}
-<<<<<<< HEAD
               className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal outline-none focus-visible:ring-4 focus-visible:ring-purple-200 dark:border-slate-600 dark:bg-slate-800"
-=======
-              className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal outline-none focus-visible:ring-4 focus-visible:ring-blue-200 dark:border-slate-600 dark:bg-slate-800"
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
             >
               <option value="TODOS">Todos os estados</option>
               <option value="PENDENTE">Pendente</option>
@@ -517,11 +481,7 @@ export default function MedidasPage({
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-4 dark:border-slate-800 sm:px-5">
             <div className="flex items-center gap-2">
-<<<<<<< HEAD
               <ClipboardCheck size={19} className="text-purple-700 dark:text-purple-300" aria-hidden="true" />
-=======
-              <ClipboardCheck size={19} className="text-blue-700 dark:text-blue-300" aria-hidden="true" />
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
               <h2 id="medidas-list-title" className="font-bold">
                 Medidas registadas
               </h2>
@@ -598,11 +558,7 @@ export default function MedidasPage({
                                 type="button"
                                 onClick={() => onOpenHistory(medida.id_aluno)}
                                 aria-label={`Ver histórico de ${medida.aluno_nome}`}
-<<<<<<< HEAD
                                 className="inline-flex items-center gap-1.5 rounded-lg border border-purple-300 bg-purple-50 px-3 py-2 text-xs font-semibold text-purple-900 hover:bg-purple-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-300 dark:border-purple-800 dark:bg-purple-950/50 dark:text-purple-200"
-=======
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-300 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-900 hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200"
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
                               >
                                 <History size={15} aria-hidden="true" />
                                 Histórico
@@ -618,11 +574,7 @@ export default function MedidasPage({
                                     setError('');
                                   }}
                                   aria-label={`Actualizar medida de ${medida.aluno_nome}`}
-<<<<<<< HEAD
                                   className="rounded-lg border border-slate-300 p-2 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-purple-300 dark:border-slate-600 dark:hover:bg-slate-800"
-=======
-                                  className="rounded-lg border border-slate-300 p-2 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:border-slate-600 dark:hover:bg-slate-800"
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
                                 >
                                   <Pencil size={16} aria-hidden="true" />
                                 </button>
@@ -666,11 +618,7 @@ export default function MedidasPage({
                         <button
                           type="button"
                           onClick={() => onOpenHistory(medida.id_aluno)}
-<<<<<<< HEAD
                           className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-purple-300 bg-purple-50 px-3 text-sm font-semibold text-purple-900 dark:border-purple-800 dark:bg-purple-950/50 dark:text-purple-200"
-=======
-                          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-blue-300 bg-blue-50 px-3 text-sm font-semibold text-blue-900 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200"
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
                         >
                           <History size={15} aria-hidden="true" />
                           Histórico
@@ -732,11 +680,7 @@ function MedidaStatePill({ state }: { state: EstadoMedida }) {
     },
     EM_CURSO: {
       label: 'Em curso',
-<<<<<<< HEAD
       cls: 'bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-200',
-=======
-      cls: 'bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-200',
->>>>>>> 0b2bf00e3f4975365a76228b594eab58065b08c9
     },
     CUMPRIDA: {
       label: 'Cumprida',
