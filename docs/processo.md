@@ -165,7 +165,7 @@ As **medidas de fluxo do Kanban apoiam directamente os eventos do Scrum**:
 
 ## Ferramentas
 ### Publicação Online (Vercel + PostgreSQL Neon)
-Para cumprir o requisito de implantação online com persistência real de dados sem depender do sistema de ficheiros local (que é apenas de leitura em ambientes *serverless*), a equipa publicou a aplicação SPA React e a API Express na **Vercel** (`https://vercel.app`) ligadas a uma base de dados **PostgreSQL gerida na nuvem (Neon)** com ligação encriptada SSL.
+Para cumprir o requisito de implantação online com persistência real de dados sem depender do sistema de ficheiros local (que é apenas de leitura em ambientes *serverless*), a equipa publicou a aplicação SPA React e a API Express na **Vercel** (https://es1lab2-orpin.vercel.app) ligadas a uma base de dados **PostgreSQL gerida na nuvem (Neon)** com ligação encriptada SSL.
 
 
 De acordo com o guião do Laboratório #02, a equipa utiliza integralmente as ferramentas obrigatórias do processo e acrescenta apenas ferramentas adicionais que estão em funcionamento, são utilizadas pelos quatro membros do grupo e possuem evidência verificável para o relatório final.
