@@ -189,6 +189,13 @@ Criadas pelo `seed.sql`. Todos os utilizadores, alunos, contactos e ocorrências
 
 ---
 
+## Manual do utilizador
+1. Aceda à aplicação (URL público ou local) e inicie sessão com uma das contas fictícias de teste (Administrador, Coordenador de Turno ou Direcção Escolar).
+2. No menu lateral, utilize **Turmas** e **Alunos** para criar, editar ou pesquisar registos.
+3. Em **Ocorrências**, registe acontecimentos associando um ou vários alunos e respectivas testemunhas.
+4. Em **Medidas**, aplique medidas ligadas a uma ocorrência e actualize o estado de cumprimento.
+5. Abra a ficha de qualquer aluno para consultar o seu histórico cronológico completo.
+
 ## Testes
 
 Com a base de dados criada e o `backend/.env` configurado:
