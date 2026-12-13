@@ -1,4 +1,5 @@
 # Caderneta Digital do Coordenador de Turno
+**Aplicação publicada online:** https://vercel.app
 
 **Disciplina:** Engenharia de Software I, Laboratório #02
 **Instituição:** ISPTEC (Instituto Superior Politécnico de Tecnologias e Ciências)
