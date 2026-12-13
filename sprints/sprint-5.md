@@ -148,3 +148,18 @@
 | **Tempo de ciclo (*Cycle Time*)** | ~1 a 3 dias | `[UML]` (#54): ~1 dia; `[Processo]` (#53): ~1 dia; `[Docs]`: ~1 dia; `[Deploy]`: ~3 dias |
 
 **Interpretação:** O limite de WIP (`WIP = 3`) foi respeitado durante toda a sprint e o fluxo de documentação fechou rapidamente nos dois primeiros dias (~1 dia de ciclo por *issue*). O maior tempo de ciclo concentrou-se no `[Deploy]` (~3 dias), inicialmente bloqueado pelos marcadores de conflito encontrados na `main` e pelos ajustes de ambiente até à publicação estável em **Vercel + Neon**. A lição principal para projectos futuros é exigir validação automática ou manual de compilação (`npm run build`) antes de aprovar qualquer *Pull Request*, impedindo bloqueios na recta final.
+
+
+## Revisão da Sprint 5 (13/12/2026)
+
+- **Incremento e entregáveis concluídos:**
+  - **Aplicação publicada online com persistência real:** Caderneta Digital em produção na **Vercel** ligada a PostgreSQL gerido no **Neon** (<https://es1lab2-orpin.vercel.app>), mantendo também a execução local documentada no `README.md`.
+  - **Documentação alinhada ao sistema implementado:** levantamento de requisitos revisto (`docs/requisitos.md`), diagrama de casos de uso actualizado (`docs/`, PR #54), secção de ferramentas e processo actualizada (`docs/processo.md`, #53) e `README.md` revisto com URL público, instruções locais, manual do utilizador e relatório de testes.
+  - **Estabilidade do repositório:** eliminação integral de marcadores de conflito em 20 ficheiros de `backend/` e `frontend/` (`fix/eliminar-conflitos`), com compilação limpa (`npm run build`) confirmada.
+- **Demonstração ao coordenador de turno:** Foi preparada e enviada a demonstração curta da aplicação em produção (capturas/vídeo em computador e telemóvel com os cinco módulos do produto mínimo e dados fictícios) no grupo de WhatsApp; na ausência de retorno imediato no fecho do prazo, o *Product Owner* (**Feidao Décimo**) representou o coordenador de turno e validou os critérios de aceitação.
+
+
+
+
+
+
