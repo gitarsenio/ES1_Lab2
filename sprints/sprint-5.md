@@ -42,7 +42,7 @@
 
 - **Elidio Arsénio:**
   - **O que fiz:** Concluí e integrei na `main` o diagrama de casos de uso actualizado (`[UML]`, PR #54) e a actualização/justificação das ferramentas em `docs/processo.md` (`[Processo]`, #53), movendo ambos os cartões para **Done**. Limpei ainda todos os marcadores de conflito de *merge* em 20 ficheiros de `backend/` e `frontend/` na branch `fix/eliminar-conflitos`, restaurei o tipo `SchoolClass` e o método `alunosApi.classes()`, e validei a compilação (`npm run build`) sem erros.
-  - **O que vou fazer:** Concluir a aprovação e o *merge* do PR `fix/eliminar-conflitos` na `main`, fechar a revisão dos dois cartões em **In review** (`[UI/UX]` e testes de usabilidade) e apoiar a equipa na validação da publicação online (Render + Neon).
+  - **O que vou fazer:** Concluir a aprovação e o *merge* do PR `fix/eliminar-conflitos` na `main`, fechar a revisão dos dois cartões em **In review** (`[UI/UX]` e testes de usabilidade) e apoiar a equipa na validação da publicação online.
   - **Impedimentos:** Foram encontrados marcadores de conflito de *merge* gravados na `main` em `backend/` e `frontend/` (já resolvidos na branch `fix/eliminar-conflitos`, a aguardar revisão e *merge*).
 
 - **Feidao Décimo:**
@@ -51,13 +51,13 @@
   - **Impedimentos:** A aguardar revisão final e integração dos cartões que se encontram em **In review**.
 
 - **Margareth De Carvalho:**
-  - **O que fiz:** Assumi em par com o Azael a tarefa `[Deploy] Hospedar a Caderneta Digital online e actualizar o README.md` (em **In progress**), alinhei a estratégia de hospedagem gratuita (Render + Neon) e acompanhei a revisão de `[UI/UX]`.
-  - **O que vou fazer:** Configurar o serviço web no Render (servindo `backend` e `frontend/dist`), testar o login dos três perfis fictícios em computador e telemóvel, actualizar o `README.md` com o URL público e rever *Pull Requests* pendentes.
+  - **O que fiz:** Assumi em par com o Azael a tarefa `[Deploy] Hospedar a Caderneta Digital online e actualizar o README.md` (em **In progress**), alinhei a estratégia de hospedagem gratuita e acompanhei a revisão de `[UI/UX]`.
+  - **O que vou fazer:** Configurar o serviço web de produção, testar o login dos três perfis fictícios em computador e telemóvel, actualizar o `README.md` com o URL público e rever *Pull Requests* pendentes.
   - **Impedimentos:** Dependência do *merge* da branch `fix/eliminar-conflitos` na `main` para o *build* da hospedagem executar sem erros.
 
 - **Azael Emídio:**
   - **O que fiz:** Iniciei em par com a Margareth a tarefa `[Deploy] Hospedar a Caderneta Digital online e actualizar o README.md` (em **In progress**) e acompanhei a revisão da tarefa `[UI/UX]`.
-  - **O que vou fazer:** Configurar a base de dados PostgreSQL no Neon com `database/schema.sql` e `database/seed.sql`, validar a ligação SSL/variáveis de ambiente no servidor online e rever o PR `fix/eliminar-conflitos`.
+  - **O que vou fazer:** Configurar a base de dados PostgreSQL online com `database/schema.sql` e `database/seed.sql`, validar a ligação SSL/variáveis de ambiente no servidor online e rever o PR `fix/eliminar-conflitos`.
   - **Impedimentos:** Dependência do *merge* da branch `fix/eliminar-conflitos` na `main` para publicar a versão estável.
 
 ### 12/12/2026 (Semana 10 — Dia 3)
@@ -86,15 +86,15 @@
 
 ### 13/12/2026 (Semana 10 — Dia 4)
 
-> **Foco do dia:** Validação da aplicação publicada online (**Vercel + Neon**), encerramento formal da Sprint 5 (`sprints/sprint-5.md`, `docs/processo.md`, `README.md` e etiqueta `sprint-5`) e entrega do relatório final em PDF.
+> **Foco do dia:** Validação da aplicação publicada online (**Vercel + Neon** — <https://es1lab2-orpin.vercel.app>), encerramento formal da Sprint 5 (`sprints/sprint-5.md`, `docs/processo.md`, `README.md` e etiqueta `sprint-5`) e entrega do relatório final em PDF.
 
 - **Elidio Arsénio:**
-  - **O que fiz:** Validei a aplicação em produção na Vercel ligada ao PostgreSQL do Neon, consolidei o fecho formal em `sprints/sprint-5.md`, actualizei `docs/processo.md` (ferramentas de hospedagem finais e «Desafio a vigiar») e coordenei a montagem do relatório final com as evidências do Scrum, Kanban e Git.
+  - **O que fiz:** Validei a aplicação em produção na Vercel ligada ao PostgreSQL do Neon (<https://es1lab2-orpin.vercel.app>), consolidei o fecho formal em `sprints/sprint-5.md`, actualizei `docs/processo.md` (ferramentas de hospedagem finais e «Desafio a vigiar») e coordenei a montagem do relatório final com as evidências do Scrum, Kanban e Git.
   - **O que vou fazer:** Publicar a etiqueta `sprint-5` na `main` após integração dos últimos *Pull Requests* e submeter o relatório final em PDF antes das 23h59.
   - **Impedimentos:** Nenhum.
 
 - **Margareth De Carvalho:**
-  - **O que fiz:** Concluí em par com o Azael a publicação da Caderneta Digital na **Vercel** (`[Deploy]`), testei o acesso com os perfis fictícios em computador e telemóvel e actualizei o `README.md` com o URL público.
+  - **O que fiz:** Concluí em par com o Azael a publicação da Caderneta Digital na **Vercel** (`[Deploy]`), testei o acesso com os perfis fictícios em computador e telemóvel e actualizei o `README.md` com o URL público (<https://es1lab2-orpin.vercel.app>).
   - **O que vou fazer:** Apoiar a recolha das capturas finais da aplicação em produção e rever o relatório final antes do envio.
   - **Impedimentos:** Nenhum.
 
@@ -113,7 +113,7 @@
 ## Revisão da Sprint 5 (13/12/2026)
 
 - **Incremento e entregáveis concluídos:**
-  - **Aplicação publicada online com persistência real:** Caderneta Digital em produção na **Vercel** ligada a PostgreSQL gerido no **Neon** (`[INSERIR_URL_DA_VERCEL]`), mantendo também a execução local documentada no `README.md`.
+  - **Aplicação publicada online com persistência real:** Caderneta Digital em produção na **Vercel** ligada a PostgreSQL gerido no **Neon** (<https://es1lab2-orpin.vercel.app>), mantendo também a execução local documentada no `README.md`.
   - **Documentação alinhada ao sistema implementado:** levantamento de requisitos revisto (`docs/requisitos.md`), diagrama de casos de uso actualizado (`docs/`, PR #54), secção de ferramentas e processo actualizada (`docs/processo.md`, #53) e `README.md` revisto com URL público, instruções locais, manual do utilizador e relatório de testes.
   - **Estabilidade do repositório:** eliminação integral de marcadores de conflito em 20 ficheiros de `backend/` e `frontend/` (`fix/eliminar-conflitos`), com compilação limpa (`npm run build`) confirmada.
 - **Demonstração ao coordenador de turno:** Foi preparada e enviada a demonstração curta da aplicação em produção (capturas/vídeo em computador e telemóvel com os cinco módulos do produto mínimo e dados fictícios) no grupo de WhatsApp; na ausência de retorno imediato no fecho do prazo, o *Product Owner* (**Feidao Décimo**) representou o coordenador de turno e validou os critérios de aceitação.
@@ -123,18 +123,18 @@
 ## Retrospectiva da Sprint 5 (13/12/2026)
 
 - **Pontos positivos:**
-  - Capacidade de adaptação rápida da equipa ao redistribuir tarefas no Dia 2 (Elidio assumiu UML e Processo; Margareth e Azael assumiram o Deploy em par) e ao ajustar a hospedagem para **Vercel + Neon** para colocar o sistema online a tempo.
+  - Capacidade de adaptação rápida da equipa ao redistribuir tarefas no Dia 2 (Elidio assumiu UML e Processo; Margareth e Azael assumiram o Deploy em par) e ao publicar a solução em **Vercel + Neon** antes do prazo final.
   - Manutenção do limite `WIP = 3` em `In progress`, evitando trabalho paralelo descontrolado durante a resolução de conflitos na `main`.
-  - Todos os entregáveis críticos do enunciado (produto mínimo local + online, requisitos, UML, processo e registos) foram alinhados antes do prazo final.
+  - Alinhamento completo dos entregáveis críticos do enunciado (produto mínimo local + online, requisitos, UML, processo e registos das sprints).
 - **Pontos a melhorar:**
-  - Evitar commits com marcadores de conflito não resolvidos na `main` (obrigando a correr `npm run build` antes de qualquer *merge*).
-  - Não deixar cartões em `In review` acumulados entre sprints (como ocorreu com os dois itens de UX/UI transitados da Sprint 4).
+  - Evitar *commits* com marcadores de conflito não resolvidos na `main`, instituindo a execução obrigatória de `npm run build` antes de aprovar qualquer *Pull Request*.
+  - Não acumular cartões em `In review` entre sprints consecutivas (como ocorreu com os dois itens de UX/UI transitados da Sprint 4).
 - **Contribuições e revisões de código na Sprint 5:**
   - **Elidio Arsénio:** Actualização do diagrama de casos de uso (`[UML]`, #54), documentação das ferramentas em `docs/processo.md` (`[Processo]`, #53), resolução dos conflitos em `backend/` e `frontend/` (`fix/eliminar-conflitos`), gestão de `sprints/sprint-5.md` e revisão de *Pull Requests*.
-  - **Feidao Décimo:** Revisão e ajuste do levantamento de requisitos (`[Docs]`, `docs/requisitos.md`), validação final dos testes/UX em `In review` e revisão (`Approve`) de *Pull Requests*.
-  - **Margareth De Carvalho:** Publicação da aplicação na **Vercel** em par (`[Deploy]`), testes em computador e telemóvel, actualização do `README.md` e revisão (`Approve`) de *Pull Requests*.
+  - **Feidao Décimo:** Revisão e ajuste do levantamento de requisitos (`[Docs]`, `docs/requisitos.md`), validação final dos itens de UX/testes em `In review` e revisão (`Approve`) de *Pull Requests*.
+  - **Margareth De Carvalho:** Publicação da aplicação na **Vercel** em par (`[Deploy]`), testes em computador e telemóvel, actualização do `README.md` com o URL público e revisão (`Approve`) de *Pull Requests*.
   - **Azael Emídio:** Configuração e povoamento da base de dados PostgreSQL no **Neon** e integração em produção em par (`[Deploy]`), validação da persistência e revisão (`Approve`) de *Pull Requests*.
-- **Acção registada em `docs/processo.md` («Desafio a vigiar»):** Consolidado o balanço final da Sprint 5, destacando a obrigatoriedade de validação de *build* antes de cada *merge* e a revisão atempada de cartões em `In review`.
+- **Acção registada em `docs/processo.md` («Desafio a vigiar»):** Consolidado o balanço final da Sprint 5, destacando a obrigatoriedade de verificação de compilação (`npm run build`) antes de cada *merge* e a revisão atempada de cartões em `In review`.
 
 ---
 
@@ -142,24 +142,9 @@
 
 | Medida de Fluxo | Valor | Observação |
 | :--- | :--- | :--- |
-| **Trabalho em curso máximo (WIP)** | 2 *(confirmar no quadro)* | Mantido abaixo do limite definido (`WIP = 3` em `In progress`) |
-| **Débito (*Throughput*)** | 4 *(ou 6 se os 2 cartões UX/UI fecharam nesta iteração)* | `[Docs]`, `[UML]` (#54), `[Processo]` (#53) e `[Deploy]` concluídos em `Done` |
+| **Trabalho em curso máximo (WIP)** | 2 | Mantido abaixo do limite definido (`WIP = 3` em `In progress`) |
+| **Débito (*Throughput*)** | 4 *(ou 6 incluindo os 2 cartões UX/UI fechados nesta iteração)* | `[Docs]`, `[UML]` (#54), `[Processo]` (#53) e `[Deploy]` concluídos em `Done` |
 | **Idade do item mais antigo em curso** | 0 dias | Todos os itens da Sprint 5 concluídos no fecho de 13/12 |
 | **Tempo de ciclo (*Cycle Time*)** | ~1 a 3 dias | `[UML]` (#54): ~1 dia; `[Processo]` (#53): ~1 dia; `[Docs]`: ~1 dia; `[Deploy]`: ~3 dias |
 
-**Interpretação:** O limite de WIP (`WIP = 3`) foi respeitado durante toda a sprint e o fluxo de documentação fechou rapidamente nos dois primeiros dias (~1 dia de ciclo por *issue*). O maior tempo de ciclo concentrou-se no `[Deploy]` (~3 dias), inicialmente bloqueado pelos marcadores de conflito encontrados na `main` e pelos ajustes de ambiente até à publicação estável em **Vercel + Neon**. A lição principal para projectos futuros é exigir validação automática ou manual de compilação (`npm run build`) antes de aprovar qualquer *Pull Request*, impedindo bloqueios na recta final.
-
-
-## Revisão da Sprint 5 (13/12/2026)
-
-- **Incremento e entregáveis concluídos:**
-  - **Aplicação publicada online com persistência real:** Caderneta Digital em produção na **Vercel** ligada a PostgreSQL gerido no **Neon** (<https://es1lab2-orpin.vercel.app>), mantendo também a execução local documentada no `README.md`.
-  - **Documentação alinhada ao sistema implementado:** levantamento de requisitos revisto (`docs/requisitos.md`), diagrama de casos de uso actualizado (`docs/`, PR #54), secção de ferramentas e processo actualizada (`docs/processo.md`, #53) e `README.md` revisto com URL público, instruções locais, manual do utilizador e relatório de testes.
-  - **Estabilidade do repositório:** eliminação integral de marcadores de conflito em 20 ficheiros de `backend/` e `frontend/` (`fix/eliminar-conflitos`), com compilação limpa (`npm run build`) confirmada.
-- **Demonstração ao coordenador de turno:** Foi preparada e enviada a demonstração curta da aplicação em produção (capturas/vídeo em computador e telemóvel com os cinco módulos do produto mínimo e dados fictícios) no grupo de WhatsApp; na ausência de retorno imediato no fecho do prazo, o *Product Owner* (**Feidao Décimo**) representou o coordenador de turno e validou os critérios de aceitação.
-
-
-
-
-
-
+**Interpretação:** O limite de trabalho em curso (`WIP = 3`) foi respeitado durante toda a sprint e o fluxo de documentação fechou rapidamente nos dois primeiros dias (~1 dia de ciclo por *issue*). O maior tempo de ciclo concentrou-se no `[Deploy]` (~3 dias), inicialmente bloqueado pelos marcadores de conflito encontrados na `main` e pelos ajustes de ambiente até à publicação estável em **Vercel + Neon** (<https://es1lab2-orpin.vercel.app>). A lição principal para projectos futuros é exigir verificação de compilação (`npm run build`) antes de aprovar qualquer *Pull Request*, impedindo bloqueios na recta final.
