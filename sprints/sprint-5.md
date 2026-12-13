@@ -108,3 +108,75 @@
   * **O que vou fazer:** Rever e aprovar os *Pull Requests* pendentes (incluindo o de `[Deploy]` e `README.md`), fechar os cartões em **In review** no quadro `caderneta` e validar a demonstração para a Revisão da Sprint de amanhã.
   * **Impedimentos:** Ne
   * nhum.
+
+### 13/12/2026 (Semana 10 — Fecho da Sprint 5 e Entrega Final)
+
+* **Feidao Décimo (Product Owner / Developer):**
+  * **O que fiz:** Concluí o alinhamento final de `docs/requisitos.md` (separando RF, RNF por família e Regras de Negócio conforme o Lab #03), publiquei a aplicação completa online na **Vercel** (`https://vercel.app`) ligada à base de dados **PostgreSQL gerida no Neon**, executei os testes de persistência em produção (login, criação e consulta de registos) e actualizei o `README.md`, `docs/processo.md` e o fecho da Sprint 5.
+  * **O que vou fazer:** Coordenar a revisão final do Relatório em PDF (`ES1_M3_LAB02_G03.pdf`) com toda a equipa e submetê-lo ao docente antes das 23h59.
+  * **Impedimentos:** Erro inicial `ERR_REQUIRE_ESM` na função *serverless* da Vercel (resolvido com importação dinâmica em `api/index.ts`).
+
+* **Elidio Arsénio (Scrum Master / Developer):**
+  * **O que fiz:** Revisei os Pull Requests finais de documentação e publicação, validei a integridade do histórico Git, fechei as *issues* concluídas no quadro Kanban (`caderneta`) e preparei a etiqueta **`sprint-5`**.
+  * **O que vou fazer:** Publicar a tag `sprint-5` após o último *merge* na `main` e apoiar a compilação final das evidências no relatório PDF.
+  * **Impedimentos:** Nenhum.
+
+* **Azael Emídio (Developer):**
+  * **O que fiz:** Validei a consistência dos esquemas SQL (`schema.sql` e `seed.sql`) com os diagramas conceptual/lógico e apoiei a verificação das evidências de base de dados para o relatório final.
+  * **O que vou fazer:** Rever as secções técnicas do relatório final antes do envio.
+  * **Impedimentos:** Nenhum.
+
+* **Margareth De Carvalho (Developer):**
+  * **O que fiz:** Validei os testes finais de usabilidade (Heurísticas de Nielsen), acessibilidade (WCAG 2.2) e responsividade mobile na versão publicada online e compilei as capturas de ecrã de evidência.
+  * **O que vou fazer:** Rever a apresentação visual e as evidências de interface no relatório PDF.
+  * **Impedimentos:** Nenhum.
+
+---
+
+## Revisão da Sprint 5 (13/12/2026)
+
+* **O que foi demonstrado:**
+  * **Produto Mínimo Obrigatório concluído e validado ponta-a-ponta (`RF01`, `RF03`–`RF10`)** e funcionalidades parciais de apoio (`RF14`–`RF16`), respondendo integralmente aos três cenários do enunciado (ocorrências com múltiplos alunos e testemunhas, acompanhamento de medidas com prazos e consulta global em modo de leitura pela Direcção Escolar).
+  * **Validação de UX, Usabilidade e Acessibilidade (Nielsen & WCAG 2.2):** Verificados contraste em tema claro/escuro, navegação integral por teclado, mensagens de erro construtivas e responsividade sem quebra em computador (`1280px`) e telemóvel (`375px`).
+  * **Coerência documental:** `docs/requisitos.md`, `docs/processo.md`, diagramas UML/ER e `README.md` alinhados com o código construído.
+  * **Implantação online com persistência real:** Aplicação publicada na Vercel (`https://vercel.app`) conectada ao PostgreSQL na nuvem (Neon), com autenticação via cookie `HttpOnly` e gravação persistente comprovada.
+* **Demonstração ao coordenador de turno:** Partilhado o acesso de demonstração (com contas fictícias em conformidade com a Lei n.º 22/11) para validação do fluxo completo em computador e telemóvel.
+* **Retorno recebido:** O *Product Owner* (Feidao Décimo) validou formalmente o cumprimento de todos os critérios de aceitação do Produto Mínimo e da publicação online, aprovando o encerramento do projecto para entrega final.
+
+---
+
+## Retrospectiva da Sprint 5 (13/12/2026)
+
+* **O que correu bem:**
+  * A divisão clara de responsabilidades entre back-end, front-end, base de dados e documentação permitiu fechar todos os módulos obrigatórios sem deixar dívida técnica bloqueante.
+  * A adopção de **Vercel + PostgreSQL Neon** garantiu a publicação online com persistência real de dados e validação imediata de todo o sistema.
+  * O rigor nas revisões de Pull Requests e no limite `WIP = 3` manteve a estabilidade da branch `main` até ao fecho.
+* **O que correu menos bem:**
+  * Alguns ajustes de configuração para o ambiente *serverless* da Vercel (como o `ERR_REQUIRE_ESM` e a instalação de `devDependencies` no build) concentraram-se no último dia da sprint.
+* **Lições aprendidas (Encerramento do Projecto):**
+  1. Validar o ambiente de produção (deploy na nuvem) logo nas sprints intermédias evita ajustes de última hora no fecho do projecto.
+  2. Manter um contrato único entre modelo lógico, `schema.sql` e tipos TypeScript reduz drasticamente erros de integração entre equipa.
+
+---
+
+## Contribuições e Revisões da Equipa (Sprint 5)
+
+| Membro | Contribuição Principal | Revisão Efectuada a Colega |
+| :--- | :--- | :--- |
+| **Feidao Décimo** | Testes de UX/cenários do enunciado, alinhamento final de `docs/requisitos.md`, deploy online (**Vercel + Neon**) e fecho da Sprint 5 | Revisão de PRs e validação PO |
+| **Elidio Arsénio** | Coordenação do fecho Kanban/Git, criação da etiqueta `sprint-5` e revisão da integração final | Revisão e aprovação de PRs da Sprint 5 |
+| **Azael Emídio** | Validação da estrutura SQL na nuvem (Neon) e conferência dos artefactos de dados | Revisão de PR de documentação |
+| **Margareth De Carvalho** | Validação de acessibilidade WCAG 2.2 / responsividade na versão publicada e recolha de evidências | Revisão de PR de documentação |
+
+---
+
+## Medidas de Fluxo — Sprint 5 (Actividade 13)
+
+| Medida de Fluxo | Valor na Sprint 5 | Observação |
+| :--- | :--- | :--- |
+| **Trabalho em curso máximo (WIP)** | 3 itens em `In progress` | Limite WIP = 3 respeitado durante toda a Sprint 5 no quadro `caderneta`. |
+| **Débito (*Throughput*)** | 4 *issues* concluídas | Fechadas as entregas de testes UX/E2E, alinhamento de `docs/requisitos.md`, deploy Vercel+Neon e fecho documental. |
+| **Idade do item mais antigo em curso** | 0 dias | Todos os cartões da Sprint 5 foram movidos para `Done` antes do encerramento (`13/12/2026`). |
+| **Tempo de ciclo (*Cycle Time*)** | Média de ~1,5 dias | Itens concluídos entre 1 e 2 dias reais após entrada em `In progress`. |
+
+**Interpretação:** Na Sprint 5, a equipa manteve o fluxo estável (`WIP = 3`), zerou os itens em curso (`idade = 0 dias`) e reduziu o tempo de ciclo médio para cerca de 1,5 dias, fechando tanto os testes de usabilidade/acessibilidade quanto a implantação online com persistência real no Neon.
